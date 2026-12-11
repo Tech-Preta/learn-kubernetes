@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A vida de um Pod · Kubernetes v1.37</title>
+<style>
+  :root{
+    --paper:#f4ebe0; --paper2:#f7efe4; --sheet:#f9f2e8; --card:#f8f0e6;
+    --line:#ddd3c5; --line2:#c6bbac; --ink:#1d1b18; --ink2:#34302b; --muted:#6f6961;
+    --violet:#e7ddf5; --violet2:#cbb8e8; --sand:#efe2c8; --sand2:#d9c39a;
+    --green:#cfe3b2; --green2:#9ccf7a; --rust:#d0683a; --rust2:#b24d24;
+    --shadow:0 10px 22px -16px rgba(29,27,24,.55); --radius:12px;
+    --font:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  [data-theme="dark"]{
+    --paper:#171512; --paper2:#1d1a16; --sheet:#211d18; --card:#26211b;
+    --line:#3a342c; --line2:#4d453a; --ink:#f3ead9; --ink2:#d8cdbc; --muted:#a79c8b;
+    --violet:#3a2f52; --violet2:#5c4a86; --sand:#3d3323; --sand2:#6f5c38;
+    --green:#2d3f22; --green2:#6aa84f; --rust:#e08a5f; --rust2:#b85f36;
+    --shadow:0 10px 22px -16px rgba(0,0,0,.8);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;font-family:var(--font);color:var(--ink);line-height:1.5;
+    background:
+      radial-gradient(circle at 20% 0%,var(--paper2),transparent 55%),
+      radial-gradient(circle at 90% 100%,var(--paper2),transparent 50%),
+      var(--paper);
+  }
+  .app{max-width:1280px;margin:0 auto;padding:16px 18px 40px}
+  .topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em}
+  .brand small{font-weight:400;color:var(--muted);letter-spacing:0}
+  .topbar .spacer{flex:1}
+  .btn{
+    font:inherit;font-size:12px;border:1px solid var(--line2);background:var(--sheet);
+    color:var(--ink);padding:7px 11px;border-radius:8px;cursor:pointer;
+    box-shadow:1px 2px 0 var(--line2);transition:transform .08s,box-shadow .08s;
+  }
+  .btn:hover{transform:translate(-1px,-1px);box-shadow:2px 3px 0 var(--line2)}
+  .btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:1px 2px 0 var(--line2)}
+  .btn:focus-visible,.dot:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+  .layout{display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:18px;align-items:start}
+  @media (max-width:900px){.layout{grid-template-columns:1fr}}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:18px;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:7px;font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--ink2);background:var(--sheet);
+    border:1px solid var(--line2);border-radius:999px;padding:4px 9px;margin-bottom:12px;
+  }
+  .eyebrow::before{
+    content:"";width:7px;height:7px;border-radius:50%;background:var(--chip,var(--rust));
+  }
+  h1{font-size:23px;line-height:1.2;letter-spacing:-.03em;margin:0 0 10px}
+  h2{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+  #body p{margin:0 0 9px;font-size:13.5px;color:var(--ink2)}
+  #body code{background:var(--sheet);border:1px solid var(--line);border-radius:5px;padding:1px 4px;font-size:.92em}
+  #changes{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+  #changes li{font-size:12px;color:var(--ink2)}
+  #changes li.plus::before{content:"+ ";color:var(--green2);font-weight:700}
+  #changes li.warn::before{content:"! ";color:var(--rust);font-weight:700}
+  .metrics{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .metric{
+    background:var(--sheet);border:1px solid var(--line);border-radius:9px;
+    padding:6px 10px;min-width:84px;
+  }
+  .metric b{display:block;font-size:18px;line-height:1.1}
+  .metric small{display:block;font-size:9.5px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+  .goals{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+  .goals li{font-size:11.5px;color:var(--muted);display:flex;gap:7px;align-items:baseline}
+  .goals li .tick{color:var(--line2)}
+  .goals li.done{color:var(--ink2)}
+  .goals li.done .tick{color:var(--green2)}
+  .goals li.now{color:var(--ink);font-weight:700}
+  .goals li.now .tick{color:var(--rust)}
+  details.alt{margin-top:18px;border-top:1px dashed var(--line);padding-top:10px}
+  details.alt summary{cursor:pointer;font-size:10.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  details.alt p{font-size:11.5px;color:var(--ink2);margin:8px 0 0}
+  .nav{display:flex;align-items:center;gap:10px;margin-top:20px}
+  .dots{display:flex;gap:5px;flex:1;justify-content:center;flex-wrap:wrap}
+  .dot{
+    width:9px;height:9px;border-radius:50%;border:1px solid var(--line2);
+    background:var(--sheet);padding:0;cursor:pointer;
+  }
+  .dot.is-on{background:var(--rust);border-color:var(--rust);transform:scale(1.25)}
+  .progress{height:4px;background:var(--line);border-radius:999px;margin-top:12px;overflow:hidden}
+  .progress span{display:block;height:100%;background:var(--rust);width:0;transition:width .25s}
+  .note{font-size:10px;color:var(--muted);margin:14px 0 0}
+  .stage{padding:12px 12px 10px;overflow:hidden}
+  .stage-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+  .counter{font-size:11px;color:var(--muted);letter-spacing:.1em}
+  .stage-actions{display:flex;gap:6px}
+  #stage{width:100%;height:auto;display:block;border-radius:9px;background:
+    linear-gradient(var(--sheet),var(--sheet)) padding-box}
+  .grid-line{stroke:var(--line);stroke-width:.7;opacity:.55}
+  .link{fill:none;stroke:var(--muted);stroke-width:1.6}
+  .link.dashed{stroke-dasharray:5 6}
+  .link-label{font-family:var(--font);font-size:9.5px;fill:var(--muted);text-anchor:middle}
+  .flow{stroke:none}
+  .flow.request,.flow.new{fill:var(--rust)}
+  .flow.write{fill:var(--violet2)}
+  .flow.bind,.flow.start,.flow.ready{fill:var(--green2)}
+  .ent text{font-family:var(--font);font-size:10.5px;fill:var(--ink2);text-anchor:middle}
+  .ent .top{fill:var(--top);stroke:var(--line2);stroke-width:1}
+  .ent .left{fill:var(--left);stroke:var(--line2);stroke-width:1}
+  .ent .right{fill:var(--right);stroke:var(--line2);stroke-width:1}
+  .tone-violet{--top:var(--violet);--left:var(--violet2);--right:var(--violet2)}
+  .tone-sand{--top:var(--sand);--left:var(--sand2);--right:var(--sand2)}
+  .tone-green{--top:var(--green);--left:var(--green2);--right:var(--green2)}
+  .tone-rust{--top:#f6d2c0;--left:var(--rust);--right:var(--rust2)}
+  [data-theme="dark"] .tone-rust{--top:var(--rust2)}
+  .ent.st-ready .top{filter:drop-shadow(0 0 5px var(--green2))}
+  .ent.st-crashed{opacity:.45}
+  .ent.st-crashed .top{fill:var(--rust2)}
+  .ent.st-new .top{stroke:var(--rust);stroke-width:2;stroke-dasharray:3 3}
+  .ent.pulse{animation:pulse 1.2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+  .card-shape{fill:var(--card);stroke:var(--line2);stroke-width:1}
+  .card-title{font-family:var(--font);font-size:12px;font-weight:700;fill:var(--ink)}
+  .card-line{font-family:var(--font);font-size:10.5px;fill:var(--ink2)}
+  .legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:10px;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:5px}
+  .legend i{width:10px;height:10px;border-radius:2px;display:inline-block;border:1px solid var(--line2)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media (prefers-reduced-motion:reduce){
+    *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M16 3l11 6.4v13.2L16 29 5 22.6V9.4z" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/>
+        <circle cx="16" cy="16" r="3.2" fill="var(--rust)"/>
+      </svg>
+      <span>A vida de um Pod <small>· Kubernetes v1.37</small></span>
+    </div>
+    <span class="spacer"></span>
+    <a class="btn" href="#step-1" aria-label="Voltar ao primeiro passo">Início</a>
+    <button class="btn" id="theme" type="button" aria-label="Alternar tema">Escuro</button>
+  </header>
+
+  <main class="layout">
+    <section class="card" aria-live="polite" aria-atomic="false">
+      <div class="eyebrow" id="eyebrow"></div>
+      <h1 id="title"></h1>
+      <div id="body"></div>
+      <h2>O que mudou</h2>
+      <ul id="changes"></ul>
+      <h2>Métricas</h2>
+      <div class="metrics" id="metrics"></div>
+      <h2>Objetivos</h2>
+      <ul class="goals" id="goals"></ul>
+      <details class="alt">
+        <summary>Descrição do diagrama</summary>
+        <p id="alt"></p>
+      </details>
+      <nav class="nav" aria-label="Navegação entre passos">
+        <button class="btn" id="prev" type="button">← Anterior</button>
+        <div class="dots" id="dots"></div>
+        <button class="btn" id="next" type="button">Próximo →</button>
+      </nav>
+      <div class="progress" aria-hidden="true"><span id="progress"></span></div>
+      <p class="note">Conteúdo baseado na documentação oficial do Kubernetes v1.37.4. Protótipo de formato.</p>
+    </section>
+
+    <section class="card stage">
+      <div class="stage-top">
+        <span class="counter" id="counter"></span>
+        <div class="stage-actions">
+          <button class="btn" id="pause" type="button" aria-label="Pausar ou retomar o tráfego">Pausar</button>
+          <button class="btn" id="replay" type="button" aria-label="Repetir a animação">Repetir</button>
+        </div>
+      </div>
+      <svg id="stage" viewBox="0 0 900 560" role="img" aria-labelledby="scene-title scene-desc">
+        <title id="scene-title">Diagrama isométrico: A vida de um Pod</title>
+        <desc id="scene-desc">Diagrama animado do caminho de um Pod no Kubernetes.</desc>
+        <defs>
+          <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/>
+          </marker>
+        </defs>
+        <g id="grid"></g>
+        <g id="links"></g>
+        <g id="ents"></g>
+        <g id="flows"></g>
+      </svg>
+      <div class="legend" id="legend"></div>
+    </section>
+  </main>
+</div>
+<script src="lesson.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
