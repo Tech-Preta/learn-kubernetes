@@ -40,6 +40,8 @@
   }
   .btn:hover{transform:translate(-1px,-1px);box-shadow:2px 3px 0 var(--line2)}
   .btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:1px 2px 0 var(--line2)}
+  .btn[aria-current="page"]{border-color:var(--rust);color:var(--rust);box-shadow:1px 2px 0 var(--rust)}
+  .lessons{display:flex;gap:6px;flex-wrap:wrap}
   .btn:focus-visible,.dot:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
   .layout{display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:18px;align-items:start}
   @media (max-width:900px){.layout{grid-template-columns:1fr}}
@@ -143,9 +145,10 @@
         <path d="M16 3l11 6.4v13.2L16 29 5 22.6V9.4z" fill="var(--sheet)" stroke="var(--ink)" stroke-width="2"/>
         <circle cx="16" cy="16" r="3.2" fill="var(--rust)"/>
       </svg>
-      <span>A vida de um Pod <small>· Kubernetes v1.37</small></span>
+      <span>learn-kubernetes <small>· Kubernetes v1.37</small></span>
     </div>
     <span class="spacer"></span>
+    <nav class="lessons" id="lessons" aria-label="Lições"></nav>
     <a class="btn" href="#step-1" aria-label="Voltar ao primeiro passo">Início</a>
     <button class="btn" id="theme" type="button" aria-label="Alternar tema">Escuro</button>
   </header>
@@ -201,6 +204,7 @@
   </main>
 </div>
 <script src="lesson.js"></script>
+<script src="lesson-network.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

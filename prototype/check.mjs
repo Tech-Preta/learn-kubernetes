@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import vm from "node:vm";
 import assert from "node:assert/strict";
 
 const files = process.argv.slice(2);
@@ -8,16 +9,27 @@ const CHAPTERS = new Set(["setup", "problem", "technique", "insight", "solution"
 const TYPES = new Set(["node", "pod", "db", "ring", "user"]);
 const KINDS = new Set(["request", "write", "bind", "start", "ready", "new"]);
 
+const sandbox = { window: {} };
+vm.createContext(sandbox);
 for (const file of files) {
-  const src = fs.readFileSync(file, "utf8");
-  const m = src.match(/window\.LESSON\s*=\s*([\s\S]*);\s*$/);
-  assert.ok(m, `${file}: must assign a JSON object to window.LESSON`);
+  const before = Object.keys(sandbox.window.LESSONS || {}).length;
+  vm.runInContext(fs.readFileSync(file, "utf8"), sandbox, { filename: file });
+  assert.ok(
+    Object.keys(sandbox.window.LESSONS || {}).length > before,
+    `${file}: must add at least one lesson to window.LESSONS`
+  );
+}
 
-  const data = JSON.parse(m[1]);
-  const where = `${data.id || file}`;
+const registry = { ...sandbox.window.LESSONS };
+if (sandbox.window.LESSON) registry[sandbox.window.LESSON.id] = sandbox.window.LESSON;
+assert.ok(Object.keys(registry).length > 0, "no lesson found");
+
+for (const [key, data] of Object.entries(registry)) {
+  const where = key;
   const steps = data.steps;
 
-  assert.ok(data.id && data.title && data.summary, `${where}: id, title and summary`);
+  assert.equal(data.id, key, `${where}: id matches its registry key`);
+  assert.ok(data.title && data.summary, `${where}: title and summary`);
   assert.ok(data.minutes > 0, `${where}: minutes > 0`);
   assert.ok(data.version, `${where}: version`);
   assert.ok(Array.isArray(data.metrics) && data.metrics.length >= 3, `${where}: at least three metrics`);
@@ -38,6 +50,11 @@ for (const file of files) {
     assert.ok(Array.isArray(step.body) && step.body.length > 0, `${where} step ${n}: body`);
     assert.ok(Array.isArray(step.changes), `${where} step ${n}: changes`);
     assert.ok(Array.isArray(step.sources) && step.sources.length > 0, `${where} step ${n}: sources`);
+    assert.ok(step.scene && step.scene.alt, `${where} step ${n}: alt text`);
+    assert.ok(Array.isArray(step.scene.visible) && step.scene.visible.length > 0, `${where} step ${n}: visible entities`);
+    assert.ok(Array.isArray(step.scene.links), `${where} step ${n}: links array`);
+    assert.ok(Array.isArray(step.scene.flows), `${where} step ${n}: flows array`);
+
     for (const source of step.sources) {
       assert.ok(source.label, `${where} step ${n}: source label`);
       assert.ok(
@@ -45,14 +62,10 @@ for (const file of files) {
         `${where} step ${n}: source url on kubernetes.io`
       );
     }
-    assert.ok(step.scene && step.scene.alt, `${where} step ${n}: alt text`);
-    assert.ok(Array.isArray(step.scene.visible) && step.scene.visible.length > 0, `${where} step ${n}: visible entities`);
-    assert.ok(Array.isArray(step.scene.links), `${where} step ${n}: links array`);
-    assert.ok(Array.isArray(step.scene.flows), `${where} step ${n}: flows array`);
 
     assert.deepEqual(Object.keys(step.metrics).sort(), [...data.metrics].sort(), `${where} step ${n}: exact metric keys`);
-    for (const key of data.metrics) {
-      assert.equal(typeof step.metrics[key], "number", `${where} step ${n}: metric ${key} is numeric`);
+    for (const metric of data.metrics) {
+      assert.equal(typeof step.metrics[metric], "number", `${where} step ${n}: metric ${metric} is numeric`);
     }
 
     const visible = new Set(step.scene.visible);
@@ -84,5 +97,8 @@ for (const file of files) {
     assert.ok(Number.isInteger(goal.step) && goal.step >= 1 && goal.step <= steps.length, `${where}: goal step in range`);
   }
 
-  console.log(`ok ${where}: ${steps.length} steps, ${Object.keys(data.world).length} entities, ${Object.keys(data.links).length} links, ${data.goals.length} goals`);
+  console.log(
+    `ok ${where}: ${steps.length} steps, ${Object.keys(data.world).length} entities, ` +
+      `${Object.keys(data.links).length} links, ${data.goals.length} goals`
+  );
 }

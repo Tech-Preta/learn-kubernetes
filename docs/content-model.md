@@ -1,12 +1,13 @@
 # Modelo de conteúdo
 
-Uma lição é um arquivo JS que atribui um objeto a `window.LESSON`. Nada é renderizado antes; o motor lê o objeto e desenha. Isso mantém conteúdo e código separados e permite validar a lição sem abrir o navegador.
+Uma lição é um objeto registrado em `window.LESSONS`, com o `id` como chave. Nada é renderizado antes; o motor lê o objeto e desenha. Isso mantém conteúdo e código separados e permite validar a lição sem abrir o navegador.
 
 ## Esqueleto
 
 ```js
-window.LESSON = {
-  id: "life-of-a-pod",
+window.LESSONS = Object.assign(window.LESSONS || {}, {
+"life-of-a-pod": {
+  "id": "life-of-a-pod",
   title: "A vida de um Pod",
   summary: "Uma frase sobre o que a lição responde.",
   minutes: 12,
@@ -18,8 +19,11 @@ window.LESSON = {
   world: { ... },
   links: { ... },
   steps: [ ... ]
-};
+}
+});
 ```
+
+Cada arquivo pode registrar mais de uma lição, desde que cada chave seja o `id` da lição. O validador carrega os arquivos em um contexto isolado e checa todas as lições registradas.
 
 ## Campos da lição
 
