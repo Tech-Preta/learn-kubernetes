@@ -1,0 +1,84 @@
+# Roadmap
+
+## Estado atual
+
+Uma lição pronta, o motor de cena e o validador. Nenhuma parte está concluída: a parte 05 tem 1 de 6 lições.
+
+| # | Parte | Lições | Docs de origem | Estado |
+|---|---|---|---|---|
+| 01 | O problema | 4 | Overview, Components | — |
+| 02 | Control plane | 6 | Cluster Architecture, etcd, kube-scheduler, kube-controller-manager | — |
+| 03 | O nó | 5 | Nodes, kubelet, CRI, kube-proxy, node lifecycle | — |
+| 04 | Modelo de objetos | 6 | Objects, API, labels/selectors, namespaces, owners, server-side apply | — |
+| 05 | Pods | 6 | Pods, lifecycle, init/sidecar/ephemeral, probes, QoS, disruptions | 1 de 6 |
+| 06 | Workloads | 6 | Deployment, ReplicaSet, StatefulSet, DaemonSet, Job/CronJob, HPA | — |
+| 07 | Rede | 7 | CNI, Service, EndpointSlice, kube-proxy, CoreDNS, Ingress/Gateway API, NetworkPolicy | — |
+| 08 | Armazenamento | 6 | Volumes, PV/PVC, StorageClass, CSI, provisionamento dinâmico, snapshots | — |
+| 09 | Configuração e Secrets | 5 | ConfigMap, Secret, env/volumes, encryption at rest, KMS | — |
+| 10 | Scheduling e recursos | 7 | requests/limits, affinity, taints/tolerations, topology spread, priority, eviction, DRA | — |
+| 11 | Segurança | 8 | AuthN, RBAC, ServiceAccounts, admission, PSS, securityContext, NetworkPolicy, supply chain | — |
+| 12 | Extensibilidade | 5 | CRDs, controllers, admission webhooks, aggregation, Operator pattern | — |
+| 13 | Confiabilidade e upgrades | 7 | self-healing, PDB, rolling updates, multi-zone, version skew, backup de etcd, observabilidade | — |
+| 14 | Sistemas inteiros | 4 | "A vida de um apply", "A vida de uma requisição", "O que quebra", scorecard | — |
+
+Total: 14 partes, 82 lições.
+
+## Milestones
+
+### M0 — Formato provado (este PR)
+
+- [x] Motor de cena com projeção, links, fluxos e cartão.
+- [x] Uma lição completa: "A vida de um Pod", 10 passos.
+- [x] Schema documentado e validado em CI.
+- [x] Arquitetura e roadmap escritos.
+
+Critério: a lição abre por `file://`, roda no navegador e passa no validador.
+
+### M1 — Formato testado em três arquétipos
+
+- [ ] Segundo arquétipo: rede (cliente → Service → EndpointSlice → Pod).
+- [ ] Terceiro arquétipo: armazenamento (Pod → PVC → PV → CSI).
+- [ ] Transições entre passos, não só redesenho.
+- [ ] Citação de doc oficial por passo, visível no rodapé.
+
+Critério: se o formato aguenta rede e volume sem código novo de cena, ele serve para as 14 partes. Se não aguentar, o schema muda agora, com 1 lição para corrigir.
+
+### M2 — Primeiras quatro partes
+
+- [ ] Parte 01: O problema (4 lições).
+- [ ] Parte 02: Control plane (6 lições).
+- [ ] Parte 03: O nó (5 lições).
+- [ ] Parte 05: Pods completo (6 lições).
+- [ ] Índice navegável entre lições.
+- [ ] Busca `⌘K` sobre títulos de lição e passos.
+
+Critério: 22 lições publicadas, todas com fonte e `alt`, e nenhuma afirmação sem link.
+
+### M3 — Produto
+
+- [ ] Tradução pt-BR/en com conteúdo separado do idioma.
+- [ ] Leitura em voz alta por passo.
+- [ ] Auditoria de acessibilidade (teclado, contraste, leitor de tela).
+- [ ] Publicação contínua com preview por PR.
+
+## Critério de pronto de uma lição
+
+Uma lição só é considerada pronta quando:
+
+1. passos têm uma ideia cada e a cena mostra o que o texto afirma;
+2. todo comportamento citado tem link para `kubernetes.io/docs` na versão da lição;
+3. `node prototype/check.mjs` passa;
+4. `scene.alt` descreve a cena sem depender da imagem;
+5. foi aberta no navegador em tema claro e escuro, em tela larga e estreita;
+6. o tempo estimado em `minutes` foi conferido lendo em voz alta.
+
+## Prioridade
+
+Conteúdo antes de infraestrutura. As 14 partes são o produto; busca, i18n e TTS são conforto. A ordem segue o que o leitor precisa para entender um Pod em produção: o problema, o control plane, o nó, os objetos, o Pod. Rede e armazenamento vêm depois porque exigem o formato de cena já provado.
+
+## Fontes
+
+- Versão estável: <https://kubernetes.io/releases/>
+- Conceitos: <https://kubernetes.io/docs/concepts/>
+- Tarefas: <https://kubernetes.io/docs/tasks/>
+- Referência de API: <https://kubernetes.io/docs/reference/>
