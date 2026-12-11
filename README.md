@@ -41,3 +41,4 @@ Protótipo de formato, não produto final. Duas lições prontas:
 
 - **A vida de um Pod**: 10 passos, do `kubectl apply` à substituição do Pod que falhou.
 - **O caminho de uma requisição**: 12 passos, do nome do Service ao DNAT no nó, com Service, EndpointSlice, CoreDNS e kube-proxy.
+- **Onde o dado mora**: 11 passos, do emptyDir ao mount do CSI, com PVC, StorageClass, PV, modos de acesso e reclaim policy.

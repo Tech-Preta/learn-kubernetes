@@ -58,8 +58,8 @@ O mundo é declarado uma vez e reutilizado: cada passo só escolhe o que está v
 
 | Item | Limite | Hoje |
 |---|---|---|
-| Peso por lição (HTML + motor + 2 lições) | 150 KB sem minificar | ~59 KB |
-| Requisições por página | 5 (HTML, CSS inline, 3 JS) | 5 |
+| Peso por lição (HTML + motor + 3 lições) | 150 KB sem minificar | ~74 KB |
+| Requisições por página | 6 (HTML, CSS inline, 4 JS) | 6 |
 | Dependências de runtime | 0 | 0 |
 | Dependências de desenvolvimento | 1 (`node`, já no runner) | 0 |
 
