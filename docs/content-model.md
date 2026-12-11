@@ -88,6 +88,7 @@ Um link só aparece se o passo o listar em `scene.links`, e as duas pontas preci
   "title": "O scheduler escolhe o nó",
   "body": ["Parágrafo que explica o que mudou."],
   "changes": ["+ Pod vinculado ao nó 1"],
+  "sources": [{ "label": "kube-scheduler", "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/" }],
   "metrics": { "podsReady": 1, "traffic": 0, "restarts": 0 },
   "scene": {
     "alt": "O scheduler observa a fila e liga o Pod ao nó 1.",
@@ -108,6 +109,7 @@ Um link só aparece se o passo o listar em `scene.links`, e as duas pontas preci
 | `title` | uma ideia por passo, no máximo 60 caracteres |
 | `body` | 1 a 3 parágrafos curtos; sem marcadores |
 | `changes` | 0 a 4 itens; `+` para o que nasceu, qualquer outro prefixo vira aviso |
+| `sources` | >= 1 `{label, url}`; URL em `https://kubernetes.io/`, apontando para a página da versão |
 | `metrics` | exatamente as mesmas chaves de `lesson.metrics`, sempre numéricas |
 | `scene.alt` | obrigatório; descreve a cena inteira em uma ou duas frases |
 | `scene.visible` | >= 1 entidade existente; o motor desenha só o que está aqui |
@@ -128,7 +130,8 @@ Um link só aparece se o passo o listar em `scene.links`, e as duas pontas preci
 - um fluxo aponta para link não desenhado, ou tem `rate` fora de `(0, 1]`;
 - um passo omite ou inventa chave de métrica, ou usa valor não numérico;
 - um objetivo aponta para passo inexistente;
-- falta `scene.alt`, `body` vazio, `changes` não é lista.
+- falta `scene.alt`, `body` vazio, `changes` não é lista;
+- `sources` vazio, sem `label` ou com URL fora de `kubernetes.io`.
 
 O validador não julga o texto. Ele impede que a cena quebre; a precisão factual é revisão humana.
 

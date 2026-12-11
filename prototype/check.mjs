@@ -37,6 +37,14 @@ for (const file of files) {
     assert.ok(step.title, `${where} step ${n}: title`);
     assert.ok(Array.isArray(step.body) && step.body.length > 0, `${where} step ${n}: body`);
     assert.ok(Array.isArray(step.changes), `${where} step ${n}: changes`);
+    assert.ok(Array.isArray(step.sources) && step.sources.length > 0, `${where} step ${n}: sources`);
+    for (const source of step.sources) {
+      assert.ok(source.label, `${where} step ${n}: source label`);
+      assert.ok(
+        typeof source.url === "string" && source.url.startsWith("https://kubernetes.io/"),
+        `${where} step ${n}: source url on kubernetes.io`
+      );
+    }
     assert.ok(step.scene && step.scene.alt, `${where} step ${n}: alt text`);
     assert.ok(Array.isArray(step.scene.visible) && step.scene.visible.length > 0, `${where} step ${n}: visible entities`);
     assert.ok(Array.isArray(step.scene.links), `${where} step ${n}: links array`);
