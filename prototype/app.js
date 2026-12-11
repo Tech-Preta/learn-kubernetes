@@ -231,6 +231,9 @@
       })
       .join("");
     $("#alt").textContent = step.scene.alt;
+    $("#sources").innerHTML = step.sources
+      .map((s) => `<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label}</a>`)
+      .join("");
     $("#scene-desc").textContent = step.scene.alt;
     $("#counter").textContent = `${String(state.i + 1).padStart(2, "0")} / ${String(data.steps.length).padStart(2, "0")}`;
     $("#prev").disabled = state.i === 0;

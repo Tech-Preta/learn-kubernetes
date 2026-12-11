@@ -39,7 +39,7 @@ Critério: a lição abre por `file://`, roda no navegador e passa no validador.
 - [ ] Segundo arquétipo: rede (cliente → Service → EndpointSlice → Pod).
 - [ ] Terceiro arquétipo: armazenamento (Pod → PVC → PV → CSI).
 - [ ] Transições entre passos, não só redesenho.
-- [ ] Citação de doc oficial por passo, visível no rodapé.
+- [x] Citação de doc oficial por passo, visível no rodapé.
 
 Critério: se o formato aguenta rede e volume sem código novo de cena, ele serve para as 14 partes. Se não aguentar, o schema muda agora, com 1 lição para corrigir.
 

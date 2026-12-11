@@ -63,6 +63,10 @@ window.LESSON = {
         "O <code>kubectl</code> lê o arquivo e envia o objeto ao API server. Você não diz como criar; diz como deve ficar."
       ],
       "changes": ["+ Deployment desejado: 3 réplicas"],
+      "sources": [
+        { "label": "Estado desejado", "url": "https://kubernetes.io/docs/concepts/cluster-administration/#declarative-management" },
+        { "label": "kubectl", "url": "https://kubernetes.io/docs/reference/kubectl/" }
+      ],
       "metrics": { "podsReady": 0, "traffic": 0, "restarts": 0 },
       "scene": {
         "visible": ["user", "api"],
@@ -82,6 +86,10 @@ window.LESSON = {
         "Só então valida o schema. Falta de permissão volta 403; YAML inválido volta 422."
       ],
       "changes": ["+ autenticado", "+ autorizado", "+ admitido"],
+      "sources": [
+        { "label": "Autenticação", "url": "https://kubernetes.io/docs/reference/access-authn-authz/authentication/" },
+        { "label": "Admissão", "url": "https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/" }
+      ],
       "metrics": { "podsReady": 0, "traffic": 0, "restarts": 0 },
       "scene": {
         "visible": ["user", "api"],
@@ -102,6 +110,9 @@ window.LESSON = {
         "O etcd guarda pares chave-valor e precisa de quórum. Se perde a maioria, o cluster para de aceitar mudanças."
       ],
       "changes": ["+ Deployment no etcd"],
+      "sources": [
+        { "label": "etcd", "url": "https://kubernetes.io/docs/concepts/architecture/#etcd" }
+      ],
       "metrics": { "podsReady": 0, "traffic": 0, "restarts": 0 },
       "scene": {
         "visible": ["api", "etcd"],
@@ -122,6 +133,9 @@ window.LESSON = {
         "Cada Pod nasce com um <code>ownerReference</code>, então apagar o dono apaga os filhos."
       ],
       "changes": ["+ ReplicaSet", "+ 3 Pods Pending"],
+      "sources": [
+        { "label": "Deployment", "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/" }
+      ],
       "metrics": { "podsReady": 0, "traffic": 0, "restarts": 0 },
       "scene": {
         "visible": ["controller", "api", "q1", "q2", "q3"],
@@ -142,6 +156,9 @@ window.LESSON = {
         "Enquanto isso, o Pod fica <b>Pending</b>. Isso não é erro; é a fila de espera."
       ],
       "changes": ["+ 3 Pods Pending"],
+      "sources": [
+        { "label": "kube-scheduler", "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/" }
+      ],
       "metrics": { "podsReady": 0, "traffic": 0, "restarts": 0 },
       "scene": {
         "visible": ["scheduler", "q1", "q2", "q3"],
@@ -162,6 +179,9 @@ window.LESSON = {
         "Ele grava o <code>nodeName</code> no Pod. Isso é o <b>binding</b>: a partir daqui, o Pod pertence àquele nó."
       ],
       "changes": ["+ Pod vinculado ao nó 1"],
+      "sources": [
+        { "label": "kube-scheduler", "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/" }
+      ],
       "metrics": { "podsReady": 0, "traffic": 0, "restarts": 0 },
       "scene": {
         "visible": ["scheduler", "node1", "q1", "q2", "q3", "pod1"],
@@ -182,6 +202,9 @@ window.LESSON = {
         "O Pod passa de <b>Pending</b> para <b>Running</b>, mas ainda não recebe tráfego."
       ],
       "changes": ["+ sandbox de rede", "+ container iniciado"],
+      "sources": [
+        { "label": "kubelet", "url": "https://kubernetes.io/docs/concepts/architecture/#kubelet" }
+      ],
       "metrics": { "podsReady": 0, "traffic": 0, "restarts": 0 },
       "scene": {
         "visible": ["node1", "pod1"],
@@ -203,6 +226,9 @@ window.LESSON = {
         "Só agora o Service pode mandar tráfego para ele. Liveness reinicia; readiness tira do balanceamento."
       ],
       "changes": ["+ readiness OK", "+ EndpointSlice com o IP"],
+      "sources": [
+        { "label": "Probes", "url": "https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/" }
+      ],
       "metrics": { "podsReady": 3, "traffic": 0, "restarts": 0 },
       "scene": {
         "visible": ["node1", "node2", "pod1", "pod2", "pod3", "service"],
@@ -224,6 +250,10 @@ window.LESSON = {
         "O cliente fala com o Service; o Pod pode morrer e ser trocado sem o cliente saber."
       ],
       "changes": ["+ tráfego para os 3 Pods"],
+      "sources": [
+        { "label": "Service", "url": "https://kubernetes.io/docs/concepts/services-networking/service/" },
+        { "label": "EndpointSlice", "url": "https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/" }
+      ],
       "metrics": { "podsReady": 3, "traffic": 120, "restarts": 0 },
       "scene": {
         "visible": ["user", "service", "node1", "node2", "pod1", "pod2", "pod3"],
@@ -249,6 +279,10 @@ window.LESSON = {
         "PDB limita interrupções voluntárias. O sistema se cura, mas o tempo de cura depende de probes, tolerations e capacidade livre."
       ],
       "changes": ["+ restart no container", "+ Pod substituto no nó 2"],
+      "sources": [
+        { "label": "restartPolicy", "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/#restart-policy" },
+        { "label": "PDB", "url": "https://kubernetes.io/docs/tasks/run-application/configure-pdb/" }
+      ],
       "metrics": { "podsReady": 3, "traffic": 120, "restarts": 1 },
       "scene": {
         "visible": ["node1", "node2", "pod2", "pod3", "pod4", "service"],
