@@ -16,6 +16,6 @@ jobs:
       - name: Syntax
         run: |
           node --check prototype/app.js
-          node --check prototype/lesson.js
+          for f in prototype/lesson*.js; do node --check "$f"; done
       - name: Lesson schema
-        run: node prototype/check.mjs prototype/lesson.js
+        run: node prototype/check.mjs prototype/lesson*.js
