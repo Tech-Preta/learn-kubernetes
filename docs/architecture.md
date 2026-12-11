@@ -23,7 +23,7 @@ Três camadas, uma direção: **conteúdo → cena → interface**. O motor não
 
 ### 1. Conteúdo (`prototype/lesson.js`)
 
-Um objeto JSON atribuído a `window.LESSON`. Contém metadados, o **mundo** (todas as entidades e links que a lição pode usar), os **passos** e os **objetivos**. O schema está em [content-model.md](content-model.md).
+Cada lição é um objeto JSON registrado em `window.LESSONS`, indexado por id. Contém metadados, o **mundo** (todas as entidades e links que a lição pode usar), os **passos** e os **objetivos**. O schema está em [content-model.md](content-model.md). A página escolhe a lição por `?lesson=<id>` e cai na primeira quando o parâmetro falta.
 
 O mundo é declarado uma vez e reutilizado: cada passo só escolhe o que está visível. Isso evita repetir coordenadas em 10 passos e mantém a cena geometricamente consistente.
 
@@ -58,8 +58,8 @@ O mundo é declarado uma vez e reutilizado: cada passo só escolhe o que está v
 
 | Item | Limite | Hoje |
 |---|---|---|
-| Peso da lição (4 arquivos) | 150 KB sem minificar | ~39 KB |
-| Requisições por página | 4 (HTML, CSS inline, 2 JS) | 4 |
+| Peso por lição (HTML + motor + 2 lições) | 150 KB sem minificar | ~59 KB |
+| Requisições por página | 5 (HTML, CSS inline, 3 JS) | 5 |
 | Dependências de runtime | 0 | 0 |
 | Dependências de desenvolvimento | 1 (`node`, já no runner) | 0 |
 

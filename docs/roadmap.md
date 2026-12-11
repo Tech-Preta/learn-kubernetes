@@ -12,7 +12,7 @@ Uma lição pronta, o motor de cena e o validador. Nenhuma parte está concluíd
 | 04 | Modelo de objetos | 6 | Objects, API, labels/selectors, namespaces, owners, server-side apply | — |
 | 05 | Pods | 6 | Pods, lifecycle, init/sidecar/ephemeral, probes, QoS, disruptions | 1 de 6 |
 | 06 | Workloads | 6 | Deployment, ReplicaSet, StatefulSet, DaemonSet, Job/CronJob, HPA | — |
-| 07 | Rede | 7 | CNI, Service, EndpointSlice, kube-proxy, CoreDNS, Ingress/Gateway API, NetworkPolicy | — |
+| 07 | Rede | 7 | CNI, Service, EndpointSlice, kube-proxy, CoreDNS, Ingress/Gateway API, NetworkPolicy | 1 de 7 |
 | 08 | Armazenamento | 6 | Volumes, PV/PVC, StorageClass, CSI, provisionamento dinâmico, snapshots | — |
 | 09 | Configuração e Secrets | 5 | ConfigMap, Secret, env/volumes, encryption at rest, KMS | — |
 | 10 | Scheduling e recursos | 7 | requests/limits, affinity, taints/tolerations, topology spread, priority, eviction, DRA | — |
@@ -36,7 +36,7 @@ Critério: a lição abre por `file://`, roda no navegador e passa no validador.
 
 ### M1 — Formato testado em três arquétipos
 
-- [ ] Segundo arquétipo: rede (cliente → Service → EndpointSlice → Pod).
+- [x] Segundo arquétipo: rede (cliente → Service → EndpointSlice → Pod), 12 passos.
 - [ ] Terceiro arquétipo: armazenamento (Pod → PVC → PV → CSI).
 - [ ] Transições entre passos, não só redesenho.
 - [x] Citação de doc oficial por passo, visível no rodapé.

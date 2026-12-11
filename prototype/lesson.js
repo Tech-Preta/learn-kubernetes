@@ -1,4 +1,5 @@
-window.LESSON = {
+window.LESSONS = Object.assign(window.LESSONS || {}, {
+"life-of-a-pod": {
   "id": "life-of-a-pod",
   "title": "A vida de um Pod",
   "summary": "Do kubectl apply ao tráfego real: quem grava, quem escolhe o nó, quem inicia o container e o que acontece quando algo falha.",
@@ -295,4 +296,5 @@ window.LESSON = {
       }
     }
   ]
-};
+}
+});

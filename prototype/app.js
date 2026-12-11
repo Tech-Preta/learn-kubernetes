@@ -1,7 +1,10 @@
 (() => {
   "use strict";
 
-  const data = window.LESSON;
+  const registry = window.LESSONS || (window.LESSON ? { [window.LESSON.id]: window.LESSON } : {});
+  const lessonKeys = Object.keys(registry);
+  const requested = new URLSearchParams(location.search).get("lesson");
+  const data = registry[requested] || registry[lessonKeys[0]];
   const SVG = "http://www.w3.org/2000/svg";
   const $ = (s) => document.querySelector(s);
   const layers = {
@@ -33,7 +36,10 @@
   const METRICS = {
     podsReady: { label: "Pods prontos" },
     traffic: { label: "Tráfego" },
-    restarts: { label: "Reinícios" }
+    restarts: { label: "Reinícios" },
+    dns: { label: "Resoluções DNS" },
+    conns: { label: "Conexões" },
+    backends: { label: "Backends" }
   };
 
   const ANCHOR = { node: 46, pod: 34, db: 50, ring: 10, user: 38 };
@@ -242,7 +248,7 @@
     $("#dots").innerHTML = data.steps
       .map((s, j) => `<button class="dot ${j === state.i ? "is-on" : ""}" type="button" data-j="${j}" aria-label="Passo ${j + 1}: ${s.title}" aria-current="${j === state.i ? "step" : "false"}"></button>`)
       .join("");
-    document.title = `${step.title} · A vida de um Pod`;
+    document.title = `${step.title} · ${data.title}`;
   }
 
   function render() {
@@ -309,6 +315,16 @@
   $("#legend").innerHTML = data.legend
     .map((l) => `<span><i style="background:${l.color}"></i>${l.label}</span>`)
     .join("");
+
+  const lessonsNav = $("#lessons");
+  if (lessonsNav) {
+    lessonsNav.innerHTML = lessonKeys
+      .map((key) => {
+        const on = registry[key] === data;
+        return `<a class="btn" href="?lesson=${key}"${on ? ' aria-current="page"' : ""}>${registry[key].title}</a>`;
+      })
+      .join("");
+  }
 
   $("#prev").addEventListener("click", () => go(state.i - 1));
   $("#next").addEventListener("click", () => go(state.i + 1));
