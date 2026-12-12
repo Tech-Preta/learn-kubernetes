@@ -39,7 +39,10 @@
     restarts: { label: "Reinícios" },
     dns: { label: "Resoluções DNS" },
     conns: { label: "Conexões" },
-    backends: { label: "Backends" }
+    backends: { label: "Backends" },
+    claims: { label: "Claims" },
+    mounts: { label: "Volumes montados" },
+    gib: { label: "GiB" }
   };
 
   const ANCHOR = { node: 46, pod: 34, db: 50, ring: 10, user: 38 };
