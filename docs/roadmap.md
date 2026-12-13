@@ -2,7 +2,7 @@
 
 ## Estado atual
 
-Uma lição pronta, o motor de cena e o validador. Nenhuma parte está concluída: a parte 05 tem 1 de 6 lições.
+Três lições prontas, o motor de cena com transições e o validador. Nenhuma parte está concluída: a parte 05 tem 1 de 6 lições.
 
 | # | Parte | Lições | Docs de origem | Estado |
 |---|---|---|---|---|
@@ -38,10 +38,12 @@ Critério: a lição abre por `file://`, roda no navegador e passa no validador.
 
 - [x] Segundo arquétipo: rede (cliente → Service → EndpointSlice → Pod), 12 passos.
 - [x] Terceiro arquétipo: armazenamento (Pod → PVC → PV → CSI), 11 passos.
-- [ ] Transições entre passos, não só redesenho.
+- [x] Transições entre passos, não só redesenho.
 - [x] Citação de doc oficial por passo, visível no rodapé.
 
 Critério: se o formato aguenta rede e volume sem código novo de cena, ele serve para as 14 partes. Se não aguentar, o schema muda agora, com 1 lição para corrigir.
+
+Concluído. Rede e volume não pediram primitivo novo; o único código novo foi continuidade e câmera, que são do motor, não da lição.
 
 ### M2 — Primeiras quatro partes
 

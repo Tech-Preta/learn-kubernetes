@@ -33,13 +33,15 @@ O mundo é declarado uma vez e reutilizado: cada passo só escolhe o que está v
 - **Cinco primitivos**: `node` (caixa), `pod` (caixa pequena com LED), `db` (cilindro), `ring` (anel, para Service), `user` (ficha, para a pessoa ou o cliente). Cada primitivo é uma função que desenha polígonos/elipses em SVG.
 - **Links**: bezier quadrática entre âncoras, com `style` (`solid`/`dashed`), rótulo e `bend` opcional para desviar de obstáculos.
 - **Fluxos**: um `<circle>` por fluxo, posicionado com `getPointAtLength` a cada frame. `rate` controla a velocidade, `offset` espalha as partículas. Um único `requestAnimationFrame` move todos os fluxos de todos os passos.
-- **Render por passo**: limpa três grupos SVG, redesenha apenas o que o passo declara e reaplica os fluxos. Custo constante, sem diffing e sem framework.
+- **Continuidade**: cada entidade e cada link tem um `<g>` guardado num mapa por id. O render não limpa o SVG: atualiza o `transform` de quem fica, desenha quem entra e apaga com fade quem sai. A posição anima por transição CSS de `transform`, então o leitor não perde a referência espacial entre passos.
+- **Enquadramento (câmera)**: um `<g id="camera">` envolve grade, links, entidades e fluxos. Sem `scene.view`, o motor calcula o retângulo de quem está visível, aplica padding e reserva a faixa do cartão, e centraliza com escala entre `0.65` e `1.5`. Com `scene.view = {x, y, z?, zoom}`, o passo fixa o centro e o zoom, útil quando a cena é maior que a grade ou quando dois passos devem manter o mesmo enquadramento.
+- **Render por passo**: atualiza entidades e links existentes, cria os novos, remove os que saíram. Custo proporcional à cena, sem diffing e sem framework.
 
 ### 3. Interface
 
 - **Navegação**: `←`/`→`, botões, pontos clicáveis e `#step-N` (link direto e recarregável).
 - **Tema**: variáveis CSS em `:root` e `[data-theme="dark"]`, escolha salva em `localStorage`, padrão vindo de `prefers-color-scheme`.
-- **Movimento**: `prefers-reduced-motion` inicia a cena pausada em vez de remover a animação. O usuário decide se quer ver o tráfego.
+- **Movimento**: `prefers-reduced-motion` inicia a cena pausada em vez de remover a animação. O usuário decide se quer ver o tráfego. As transições de posição e de opacidade também caem para troca instantânea pela mesma media query.
 - **Acessibilidade**: cada passo carrega `scene.alt`, um parágrafo que descreve a cena para leitor de tela; os pontos são botões com `aria-label` e `aria-current`; o botão de pausa usa `aria-pressed`.
 - **Segurança**: o texto entra no DOM via `innerHTML`, portanto o conteúdo é tratado como confiável e versionado no repositório. Conteúdo de terceiros exigiria sanitização antes de entrar.
 

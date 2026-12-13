@@ -87,6 +87,12 @@ for (const [key, data] of Object.entries(registry)) {
       assert.ok(step.scene.card.title, `${where} step ${n}: card title`);
       assert.ok(Array.isArray(step.scene.card.lines), `${where} step ${n}: card lines`);
     }
+    if (step.scene.view) {
+      const v = step.scene.view;
+      assert.equal(typeof v.x, "number", `${where} step ${n}: view.x is numeric`);
+      assert.equal(typeof v.y, "number", `${where} step ${n}: view.y is numeric`);
+      assert.ok(typeof v.zoom === "number" && v.zoom > 0.2 && v.zoom <= 3, `${where} step ${n}: view.zoom in (0.2,3]`);
+    }
   }
 
   for (const [id, link] of Object.entries(data.links)) {

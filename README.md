@@ -37,7 +37,7 @@ O validador checa o schema da lição: ids únicos, capítulos válidos, entidad
 
 ## Escopo
 
-Protótipo de formato, não produto final. Duas lições prontas:
+Protótipo de formato, não produto final. Três lições prontas:
 
 - **A vida de um Pod**: 10 passos, do `kubectl apply` à substituição do Pod que falhou.
 - **O caminho de uma requisição**: 12 passos, do nome do Service ao DNAT no nó, com Service, EndpointSlice, CoreDNS e kube-proxy.

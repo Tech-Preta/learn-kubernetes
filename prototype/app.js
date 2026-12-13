@@ -8,11 +8,16 @@
   const SVG = "http://www.w3.org/2000/svg";
   const $ = (s) => document.querySelector(s);
   const layers = {
+    camera: $("#camera"),
     grid: $("#grid"),
     links: $("#links"),
     ents: $("#ents"),
-    flows: $("#flows")
+    flows: $("#flows"),
+    hud: $("#hud")
   };
+  const drawn = new Map();
+  const linksDrawn = new Map();
+  let camera = "";
 
   const S = 34;
   const COS = Math.cos(Math.PI / 6);
@@ -52,6 +57,12 @@
     for (const k in attrs) n.setAttribute(k, attrs[k]);
     if (parent) parent.appendChild(n);
     return n;
+  }
+
+  function fadeIn(node) {
+    node.style.opacity = "0";
+    node.getBoundingClientRect();
+    node.style.opacity = "1";
   }
 
   function proj(x, y, z) {
@@ -138,7 +149,7 @@
     const y = 48;
     const w = 244;
     const h = 34 + card.lines.length * 18;
-    const g = el("g", { class: "card-box" }, layers.ents);
+    const g = el("g", { class: "card-box" }, layers.hud);
     el("rect", { x, y, width: w, height: h, rx: 10, class: "card-shape" }, g);
     const title = el("text", { x: x + 16, y: y + 24, class: "card-title" }, g);
     title.textContent = card.title;
@@ -149,21 +160,33 @@
   }
 
   function drawGrid() {
-    for (let i = -10; i <= 10; i++) {
-      const a = proj(i, -10);
-      const b = proj(i, 10);
+    for (let i = -14; i <= 14; i++) {
+      const a = proj(i, -14);
+      const b = proj(i, 14);
       el("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: "grid-line" }, layers.grid);
-      const c = proj(-10, i);
-      const d = proj(10, i);
+      const c = proj(-14, i);
+      const d = proj(14, i);
       el("line", { x1: c.x, y1: c.y, x2: d.x, y2: d.y, class: "grid-line" }, layers.grid);
     }
   }
 
   function drawLinks(specs, visible) {
     const paths = new Map();
+    const keep = new Set();
     for (const id of specs) {
       const spec = data.links[id];
       if (!spec || !visible.has(spec.from) || !visible.has(spec.to)) continue;
+      keep.add(id);
+      let rec = linksDrawn.get(id);
+      if (rec) {
+        if (rec.out) {
+          rec.out = false;
+          clearTimeout(rec.timer);
+          rec.g.style.opacity = "1";
+        }
+        paths.set(id, rec.path);
+        continue;
+      }
       const a = anchor(data.world[spec.from]);
       const b = anchor(data.world[spec.to]);
       const dx = b.x - a.x;
@@ -172,16 +195,29 @@
       const bend = spec.bend == null ? 18 : spec.bend;
       const mx = (a.x + b.x) / 2 - (dy / len) * bend;
       const my = (a.y + b.y) / 2 + (dx / len) * bend;
+      const g = el("g", { class: "link-g" }, layers.links);
+      fadeIn(g);
       const p = el("path", {
         d: `M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`,
         class: `link ${spec.style || "solid"}`,
         "marker-end": "url(#arrow)"
-      }, layers.links);
+      }, g);
       if (spec.label) {
-        const t = el("text", { x: mx, y: my - 5, class: "link-label" }, layers.links);
+        const t = el("text", { x: mx, y: my - 5, class: "link-label" }, g);
         t.textContent = spec.label;
       }
+      rec = { g, path: p };
+      linksDrawn.set(id, rec);
       paths.set(id, p);
+    }
+    for (const [id, rec] of linksDrawn) {
+      if (keep.has(id) || rec.out) continue;
+      rec.out = true;
+      rec.g.style.opacity = "0";
+      rec.timer = setTimeout(() => {
+        rec.g.remove();
+        linksDrawn.delete(id);
+      }, 320);
     }
     return paths;
   }
@@ -254,27 +290,102 @@
     document.title = `${step.title} · ${data.title}`;
   }
 
+  function frame(step) {
+    const v = step.scene.view;
+    let s = 1;
+    let cx = CX;
+    let cy = CY;
+    let ox = CX;
+    let oy = CY;
+    if (v) {
+      s = v.zoom || 1;
+      const p = proj(v.x, v.y, v.z || 0);
+      cx = p.x;
+      cy = p.y;
+    } else {
+      const pts = step.scene.visible.map((id) => data.world[id]).filter(Boolean).map((e) => proj(e.x, e.y, e.z));
+      if (!pts.length) return;
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      for (const p of pts) {
+        x0 = Math.min(x0, p.x - 74);
+        x1 = Math.max(x1, p.x + 74);
+        y0 = Math.min(y0, p.y - 86);
+        y1 = Math.max(y1, p.y + 62);
+      }
+      const pad = 24;
+      const right = step.scene.card ? 592 : 876;
+      const tw = right - pad;
+      const th = 560 - pad * 2;
+      s = Math.max(0.65, Math.min(1.5, Math.min(tw / (x1 - x0), th / (y1 - y0))));
+      cx = (x0 + x1) / 2;
+      cy = (y0 + y1) / 2;
+      ox = pad + tw / 2;
+      oy = pad + th / 2;
+    }
+    const t = `translate(${(ox - s * cx).toFixed(1)}px, ${(oy - s * cy).toFixed(1)}px) scale(${s.toFixed(3)})`;
+    if (t !== camera) {
+      camera = t;
+      layers.camera.style.transform = t;
+    }
+  }
+
   function render() {
     const step = data.steps[state.i];
-    flows.length = 0;
-    layers.links.innerHTML = "";
-    layers.ents.innerHTML = "";
-    layers.flows.innerHTML = "";
-
     const visible = new Set(step.scene.visible);
-    const paths = drawLinks(step.scene.links || [], visible);
+    const keep = new Set();
+
+    flows.length = 0;
+    layers.flows.innerHTML = "";
 
     for (const id of step.scene.visible) {
       const e = data.world[id];
       if (!e) continue;
-      const g = el("g", { class: `ent tone-${e.tone || "sand"}` }, layers.ents);
+      keep.add(id);
       const p = proj(e.x, e.y, e.z);
-      drawEntity(g, e, p.x, p.y);
-      if (step.scene.status && step.scene.status[id]) g.classList.add(`st-${step.scene.status[id]}`);
-      if (step.scene.pulse && step.scene.pulse.includes(id)) g.classList.add("pulse");
+      let rec = drawn.get(id);
+      const fresh = !rec;
+      if (fresh) {
+        rec = { g: el("g", {}, layers.ents) };
+        rec.g.setAttribute("data-id", id);
+        rec.g.style.transform = `translate(${p.x}px, ${p.y}px)`;
+        drawEntity(rec.g, e, 0, 0);
+        drawn.set(id, rec);
+        fadeIn(rec.g);
+      } else {
+        rec.g.style.transform = `translate(${p.x}px, ${p.y}px)`;
+        if (rec.out) {
+          rec.out = false;
+          clearTimeout(rec.timer);
+          rec.g.style.opacity = "1";
+          rec.cls = null;
+        }
+      }
+      const cls =
+        `ent tone-${e.tone || "sand"}` +
+        (step.scene.status && step.scene.status[id] ? ` st-${step.scene.status[id]}` : "") +
+        (step.scene.pulse && step.scene.pulse.includes(id) ? " pulse" : "");
+      if (rec.cls !== cls) {
+        rec.cls = cls;
+        rec.g.setAttribute("class", cls);
+      }
     }
 
+    for (const [id, rec] of drawn) {
+      if (keep.has(id) || rec.out) continue;
+      rec.out = true;
+      rec.g.style.opacity = "0";
+      rec.timer = setTimeout(() => {
+        rec.g.remove();
+        drawn.delete(id);
+      }, 400);
+    }
+
+    const paths = drawLinks(step.scene.links || [], visible);
+
+    layers.hud.innerHTML = "";
     if (step.scene.card) drawCard(step.scene.card);
+
+    frame(step);
 
     for (const f of step.scene.flows || []) {
       const path = paths.get(f.link);
