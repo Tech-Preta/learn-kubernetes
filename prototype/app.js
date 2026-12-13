@@ -94,7 +94,16 @@
     owners: { label: "Donos" },
     finalizers: { label: "Finalizers" },
     managers: { label: "Gerentes" },
-    conflicts: { label: "Conflitos" }
+    conflicts: { label: "Conflitos" },
+    volumes: { label: "Volumes" },
+    ips: { label: "IPs" },
+    init: { label: "Init" },
+    sidecars: { label: "Sidecars" },
+    ready: { label: "Prontos" },
+    limits: { label: "Limites" },
+    oom: { label: "OOMKilled" },
+    budget: { label: "Orçamento" },
+    disruptions: { label: "Interrupções" }
   };
 
   const ANCHOR = { node: 46, pod: 34, db: 50, ring: 10, user: 38 };
