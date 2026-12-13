@@ -2,7 +2,7 @@
 
 ## Estado atual
 
-Setenta e nove lições prontas, o motor de cena com transições e o validador. As partes 01 a 13 estão concluídas.
+Oitenta e três lições prontas, o motor de cena com transições e o validador. As partes 01 a 14 estão concluídas.
 
 | # | Parte | Lições | Docs de origem | Estado |
 |---|---|---|---|---|
@@ -19,9 +19,9 @@ Setenta e nove lições prontas, o motor de cena com transições e o validador.
 | 11 | Segurança | 7 | AuthN, RBAC, ServiceAccounts, admission, PSS, securityContext, supply chain (NetworkPolicy na parte 07) | 7 de 7 |
 | 12 | Extensibilidade | 5 | CRDs, controllers, admission webhooks, aggregation, Operator pattern | 5 de 5 |
 | 13 | Confiabilidade e upgrades | 7 | self-healing, rollout, version skew, backup de etcd, observabilidade, recuperação de desastre, manutenção (PDB na parte 05, multi-zona na parte 10) | 7 de 7 |
-| 14 | Sistemas inteiros | 4 | "A vida de um apply", "A vida de uma requisição", "O que quebra", scorecard | — |
+| 14 | Sistemas inteiros | 4 | "A vida de um apply", "O que quebra, camada por camada", "Investigar na ordem certa", scorecard (a vida de uma requisição e a vida de um Pod são as lições de arquétipo, na parte 07 e na parte 05) | 4 de 4 |
 
-Total: 14 partes, 82 lições.
+Total: 14 partes, 83 lições.
 
 ## Milestones
 
@@ -59,10 +59,11 @@ Concluído. Rede e volume não pediram primitivo novo; o único código novo foi
 - [x] Parte 11: Segurança (7 lições).
 - [x] Parte 12: Extensibilidade (5 lições).
 - [x] Parte 13: Confiabilidade e upgrades (7 lições).
+- [x] Parte 14: Sistemas inteiros (4 lições).
 - [x] Índice navegável entre lições.
 - [ ] Busca `⌘K` sobre títulos de lição e passos.
 
-Critério: 79 lições publicadas, todas com fonte e `alt`, e nenhuma afirmação sem link.
+Critério: 83 lições publicadas, todas com fonte e `alt`, e nenhuma afirmação sem link.
 
 ### M3 — Produto
 

@@ -167,7 +167,13 @@
     logs: { label: "Logs" },
     rto: { label: "RTO (min)" },
     rpo: { label: "RPO (min)" },
-    restores: { label: "Restaurações" }
+    restores: { label: "Restaurações" },
+    applies: { label: "Applies" },
+    stages: { label: "Etapas" },
+    layers: { label: "Camadas" },
+    symptoms: { label: "Sintomas" },
+    checks: { label: "Verificações" },
+    score: { label: "Nota" }
   };
 
   const ANCHOR = { node: 46, pod: 34, db: 50, ring: 10, user: 38 };
