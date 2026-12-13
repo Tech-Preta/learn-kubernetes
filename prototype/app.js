@@ -103,7 +103,15 @@
     limits: { label: "Limites" },
     oom: { label: "OOMKilled" },
     budget: { label: "Orçamento" },
-    disruptions: { label: "Interrupções" }
+    disruptions: { label: "Interrupções" },
+    available: { label: "Disponíveis" },
+    revisions: { label: "Revisões" },
+    ordinals: { label: "Ordinais" },
+    jobs: { label: "Jobs" },
+    completions: { label: "Conclusões" },
+    failures: { label: "Falhas" },
+    target: { label: "Alvo" },
+    current: { label: "Atual" }
   };
 
   const ANCHOR = { node: 46, pod: 34, db: 50, ring: 10, user: 38 };
