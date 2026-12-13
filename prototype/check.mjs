@@ -20,6 +20,11 @@ for (const file of files) {
   );
 }
 
+for (const extra of ["i18n.js", "text-en.js"]) {
+  const file = new URL(`./${extra}`, import.meta.url);
+  if (fs.existsSync(file)) vm.runInContext(fs.readFileSync(file, "utf8"), sandbox, { filename: extra });
+}
+
 const registry = { ...sandbox.window.LESSONS };
 if (sandbox.window.LESSON) registry[sandbox.window.LESSON.id] = sandbox.window.LESSON;
 assert.ok(Object.keys(registry).length > 0, "no lesson found");
@@ -107,4 +112,48 @@ for (const [key, data] of Object.entries(registry)) {
     `ok ${where}: ${steps.length} steps, ${Object.keys(data.world).length} entities, ` +
       `${Object.keys(data.links).length} links, ${data.goals.length} goals`
   );
+}
+
+const i18n = sandbox.window.I18N;
+if (i18n) {
+  const base = i18n["pt-BR"];
+  assert.ok(base, "i18n: pt-BR is the base locale");
+  const keys = (o) => Object.keys(o || {}).sort().join(",");
+  for (const [locale, dict] of Object.entries(i18n)) {
+    for (const group of ["ui", "chapters", "metrics"]) {
+      assert.equal(keys(dict[group]), keys(base[group]), `i18n ${locale}: ${group} keys match pt-BR`);
+    }
+    for (const [key, lesson] of Object.entries(registry)) {
+      for (const metric of lesson.metrics) {
+        assert.ok(dict.metrics[metric], `i18n ${locale}: metric ${metric} (${key}) has a label`);
+      }
+      for (const step of lesson.steps) {
+        assert.ok(dict.chapters[step.chapter], `i18n ${locale}: chapter ${step.chapter} has a label`);
+      }
+    }
+  }
+
+  let translated = 0;
+  for (const [locale, lessons] of Object.entries(sandbox.window.LESSON_TEXT || {})) {
+    assert.ok(i18n[locale], `text ${locale}: locale exists in I18N`);
+    for (const [id, over] of Object.entries(lessons)) {
+      const lesson = registry[id];
+      assert.ok(lesson, `text ${locale}: lesson ${id} exists`);
+      assert.ok(over.title && over.summary, `text ${locale} ${id}: title and summary`);
+      if (over.goals) assert.equal(over.goals.length, lesson.goals.length, `text ${locale} ${id}: goals length`);
+      for (const entity of Object.keys(over.labels || {})) {
+        assert.ok(lesson.world[entity], `text ${locale} ${id}: label for entity ${entity} exists`);
+      }
+      for (const [sid, step] of Object.entries(over.steps || {})) {
+        const origin = lesson.steps.find((x) => x.id === sid);
+        assert.ok(origin, `text ${locale} ${id}: step ${sid} exists`);
+        assert.ok(step.title && Array.isArray(step.body) && step.body.length, `text ${locale} ${id} ${sid}: title and body`);
+        assert.ok(step.alt, `text ${locale} ${id} ${sid}: alt`);
+        if (step.changes) assert.equal(step.changes.length, origin.changes.length, `text ${locale} ${id} ${sid}: changes length`);
+        if (step.sources) assert.equal(step.sources.length, origin.sources.length, `text ${locale} ${id} ${sid}: sources length`);
+        translated++;
+      }
+    }
+  }
+  console.log(`ok i18n: ${Object.keys(i18n).length} locales, ${translated} translated steps`);
 }

@@ -61,13 +61,14 @@ Concluído. Rede e volume não pediram primitivo novo; o único código novo foi
 - [x] Parte 13: Confiabilidade e upgrades (7 lições).
 - [x] Parte 14: Sistemas inteiros (4 lições).
 - [x] Índice navegável entre lições.
-- [ ] Busca `⌘K` sobre títulos de lição e passos.
+- [x] Busca `⌘K` sobre títulos de lição e passos.
 
 Critério: 83 lições publicadas, todas com fonte e `alt`, e nenhuma afirmação sem link.
 
 ### M3 — Produto
 
-- [ ] Tradução pt-BR/en com conteúdo separado do idioma.
+- [x] Mecanismo de tradução pt-BR/en: texto separado da cena, seletor persistido, `<html lang>` e fallback visível.
+- [ ] Traduzir as 83 lições para inglês (30 de 612 passos prontos, parte 14).
 - [ ] Leitura em voz alta por passo.
 - [ ] Auditoria de acessibilidade (teclado, contraste, leitor de tela).
 - [ ] Publicação contínua com preview por PR.

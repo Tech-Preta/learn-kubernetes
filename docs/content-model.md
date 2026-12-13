@@ -27,6 +27,30 @@ Cada arquivo pode registrar mais de uma lição, desde que cada chave seja o `id
 
 Um arquivo por parte, quando as lições são conceituais e compartilham vocabulário (`lesson-problem.js`, `lesson-control-plane.js`, `lesson-node.js`, `lesson-objects.js`, `lesson-pods.js`, `lesson-workloads.js`, `lesson-networking.js`, `lesson-volumes.js`, `lesson-config.js`, `lesson-scheduling.js`, `lesson-security.js`, `lesson-extension.js`, `lesson-reliability.js`, `lesson-systems.js`), ou um arquivo por arquétipo de cena (`lesson.js`, `lesson-network.js`, `lesson-storage.js`). A ordem de carga em `index.html` define a ordem dos links no topo e a lição que abre sem `?lesson=`.
 
+## Tradução
+
+Texto e cena ficam separados. O arquivo da lição guarda o original em pt-BR; `text-en.js` guarda só o texto em inglês, indexado por `id` da lição e por `id` do passo:
+
+```js
+window.LESSON_TEXT = { en: { "apply-lifecycle": {
+  title: "...", summary: "...",
+  legend: { cli: "kubectl" },      // rótulo da legenda por id de entidade
+  labels: { ctrl: "controllers" },  // rótulo desenhado na cena, por id de entidade
+  goals: ["...", "...", "...", "..."],  // mesma ordem e tamanho
+  steps: { arquivo: {
+    title: "...", body: ["..."], changes: ["+ ..."],
+    sources: ["API concepts"],  // mesma ordem e tamanho dos sources do original
+    alt: "..."
+  } }
+} } };
+```
+
+O motor resolve `LESSON_TEXT[idioma][lição]` e cai no original campo a campo. Lição sem tradução continua legível: a interface avisa que está exibindo o original. `world`, `links` e `scene.visible` nunca são duplicados, então a cena não pode divergir entre idiomas.
+
+Strings de interface, capítulos e rótulos de métrica vivem em `i18n.js`, com o mesmo conjunto de chaves em cada idioma. O validador falha se faltar chave, se a tradução citar passo inexistente ou se `goals`/`sources` tiverem tamanho diferente do original.
+
+Idioma vem de `?lang=`, senão do `localStorage`, senão `pt-BR`. Trocar de idioma não recarrega a página e mantém o passo; o hash `#step-n` continua valendo.
+
 ## Campos da lição
 
 | Campo | Tipo | Regra |
