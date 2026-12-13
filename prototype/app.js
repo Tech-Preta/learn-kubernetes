@@ -81,7 +81,20 @@
     services: { label: "Services" },
     endpoints: { label: "Endpoints" },
     rules: { label: "Regras" },
-    evictions: { label: "Despejos" }
+    evictions: { label: "Despejos" },
+    fields: { label: "Campos" },
+    rejected: { label: "Recusados" },
+    groups: { label: "Grupos" },
+    versions: { label: "Versões" },
+    deprecated: { label: "Depreciados" },
+    matched: { label: "Selecionados" },
+    labels: { label: "Rótulos" },
+    namespaces: { label: "Namespaces" },
+    quotas: { label: "Quotas" },
+    owners: { label: "Donos" },
+    finalizers: { label: "Finalizers" },
+    managers: { label: "Gerentes" },
+    conflicts: { label: "Conflitos" }
   };
 
   const ANCHOR = { node: 46, pod: 34, db: 50, ring: 10, user: 38 };

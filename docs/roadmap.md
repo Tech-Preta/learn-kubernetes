@@ -2,14 +2,14 @@
 
 ## Estado atual
 
-Dezoito lições prontas, o motor de cena com transições e o validador. As partes 01, 02 e 03 estão concluídas; as partes 05, 07 e 08 têm 1 de 6 ou 7.
+Vinte e quatro lições prontas, o motor de cena com transições e o validador. As partes 01 a 04 estão concluídas; as partes 05, 07 e 08 têm 1 de 6 ou 7.
 
 | # | Parte | Lições | Docs de origem | Estado |
 |---|---|---|---|---|
 | 01 | O problema | 4 | Overview, Components | 4 de 4 |
 | 02 | Control plane | 6 | Cluster Architecture, etcd, kube-scheduler, kube-controller-manager | 6 de 6 |
 | 03 | O nó | 5 | Nodes, kubelet, CRI, kube-proxy, node lifecycle | 5 de 5 |
-| 04 | Modelo de objetos | 6 | Objects, API, labels/selectors, namespaces, owners, server-side apply | — |
+| 04 | Modelo de objetos | 6 | Objects, API, labels/selectors, namespaces, owners, server-side apply | 6 de 6 |
 | 05 | Pods | 6 | Pods, lifecycle, init/sidecar/ephemeral, probes, QoS, disruptions | 1 de 6 |
 | 06 | Workloads | 6 | Deployment, ReplicaSet, StatefulSet, DaemonSet, Job/CronJob, HPA | — |
 | 07 | Rede | 7 | CNI, Service, EndpointSlice, kube-proxy, CoreDNS, Ingress/Gateway API, NetworkPolicy | 1 de 7 |
