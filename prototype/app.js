@@ -481,12 +481,16 @@
   }
 
   function buildNav() {
-    $("#lessons").innerHTML = lessonKeys
-      .map((key) => {
-        const on = key === source.id;
-        return `<a class="btn" href="${lessonHref(key)}"${on ? ' aria-current="page"' : ""}>${localize(registry[key], lang).title}</a>`;
-      })
-      .join("");
+    const nav = $("#lessons");
+    nav.textContent = "";
+    for (const key of lessonKeys) {
+      const a = document.createElement("a");
+      a.className = "btn";
+      a.href = lessonHref(key);
+      a.textContent = localize(registry[key], lang).title;
+      if (key === source.id) a.setAttribute("aria-current", "page");
+      nav.append(a);
+    }
   }
 
   function setLang(next) {
