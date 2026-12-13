@@ -158,7 +158,16 @@
     crds: { label: "CRDs" },
     reconciles: { label: "Reconciliações" },
     apiservices: { label: "APIServices" },
-    operators: { label: "Operators" }
+    operators: { label: "Operators" },
+    recoveries: { label: "Recuperações" },
+    surge: { label: "Surge" },
+    skew: { label: "Skew" },
+    quorum: { label: "Quórum" },
+    metrics: { label: "Métricas" },
+    logs: { label: "Logs" },
+    rto: { label: "RTO (min)" },
+    rpo: { label: "RPO (min)" },
+    restores: { label: "Restaurações" }
   };
 
   const ANCHOR = { node: 46, pod: 34, db: 50, ring: 10, user: 38 };

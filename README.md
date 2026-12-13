@@ -37,7 +37,7 @@ O validador checa o schema da lição: ids únicos, capítulos válidos, entidad
 
 ## Escopo
 
-Protótipo de formato, não produto final. Setenta e duas lições prontas, em treze partes:
+Protótipo de formato, não produto final. Setenta e nove lições prontas, em quatorze partes:
 
 **Parte 01, O problema**
 
@@ -143,6 +143,16 @@ Protótipo de formato, não produto final. Setenta e duas lições prontas, em t
 - **Webhooks de admissão**: 7 passos, regras, patch, TLS com caBundle, failurePolicy e seletores.
 - **API aggregation**: 6 passos, quando o CRD não basta, APIService, endpoint único, custo e grupo fora do ar.
 - **Operator**: 7 passos, CRD mais controlador, conhecimento de domínio, recursos filhos, status, Helm contra operator e risco de cluster-admin.
+
+**Parte 13, Confiabilidade e upgrades**
+
+- **O que se conserta sozinho**: 7 passos, recriar, reagendar, reiniciar, sonda e o que a recuperação não cobre.
+- **Rollout**: 7 passos, maxSurge e maxUnavailable, readiness como freio, pausa, rollout travado e rollback.
+- **Versões diferentes no mesmo cluster**: 6 passos, janela suportada, ordem do upgrade, API removida e downgrade.
+- **Backup do etcd**: 7 passos, snapshot consistente, cópia externa, quórum, restore e teste de restauração.
+- **Métrica, log e evento**: 7 passos, a pergunta de cada sinal, cardinalidade, retenção de evento e alerta em sintoma.
+- **Recuperação de desastre**: 7 passos, RTO e RPO, inventário, ordem do restore, volume perdido e ensaio.
+- **Manutenção sem derrubar**: 7 passos, cordon, drain, orçamento de interrupção, PDB que trava e saída graciosa.
 
 **Arquétipos de cena**
 
