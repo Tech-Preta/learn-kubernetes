@@ -154,7 +154,11 @@
     caps: { label: "Capabilities" },
     uids: { label: "UIDs" },
     digests: { label: "Digests" },
-    signatures: { label: "Assinaturas" }
+    signatures: { label: "Assinaturas" },
+    crds: { label: "CRDs" },
+    reconciles: { label: "Reconciliações" },
+    apiservices: { label: "APIServices" },
+    operators: { label: "Operators" }
   };
 
   const ANCHOR = { node: 46, pod: 34, db: 50, ring: 10, user: 38 };

@@ -37,7 +37,7 @@ O validador checa o schema da lição: ids únicos, capítulos válidos, entidad
 
 ## Escopo
 
-Protótipo de formato, não produto final. Sessenta e sete lições prontas, em doze partes:
+Protótipo de formato, não produto final. Setenta e duas lições prontas, em treze partes:
 
 **Parte 01, O problema**
 
@@ -135,6 +135,14 @@ Protótipo de formato, não produto final. Sessenta e sete lições prontas, em 
 - **Pod Security**: 7 passos, os três níveis, baseline, restricted, enforce/audit/warn e migração gradual.
 - **securityContext**: 7 passos, usuário, filesystem somente leitura, capabilities, privileged e seccomp.
 - **A imagem que você roda**: 7 passos, tag mutável, digest, assinatura na admissão, scan e ImagePullBackOff.
+
+**Parte 12, Extensibilidade**
+
+- **CRD**: 7 passos, tipo novo, definição, schema, escopo e o objeto que não faz nada.
+- **O laço que faz o tipo funcionar**: 7 passos, reconciliação, nível contra evento, idempotência, fila com backoff.
+- **Webhooks de admissão**: 7 passos, regras, patch, TLS com caBundle, failurePolicy e seletores.
+- **API aggregation**: 6 passos, quando o CRD não basta, APIService, endpoint único, custo e grupo fora do ar.
+- **Operator**: 7 passos, CRD mais controlador, conhecimento de domínio, recursos filhos, status, Helm contra operator e risco de cluster-admin.
 
 **Arquétipos de cena**
 
