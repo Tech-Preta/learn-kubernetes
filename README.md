@@ -37,7 +37,7 @@ O validador checa o schema da lição: ids únicos, capítulos válidos, entidad
 
 ## Escopo
 
-Protótipo de formato, não produto final. Dezoito lições prontas, em quatro partes:
+Protótipo de formato, não produto final. Vinte e quatro lições prontas, em cinco partes:
 
 **Parte 01, O problema**
 
@@ -62,6 +62,15 @@ Protótipo de formato, não produto final. Dezoito lições prontas, em quatro p
 - **O runtime**: 7 passos, o contrato CRI: pull, sandbox, cgroups, troca de runtime e queda.
 - **kube-proxy**: 7 passos, o IP virtual do Service virando regra no kernel, com DNAT e endpoints.
 - **O ciclo de vida do nó**: 7 passos, condições, Lease, taint de NoExecute, pressão e despejo.
+
+**Parte 04, Modelo de objetos**
+
+- **Um objeto é uma intenção**: 8 passos, as cinco partes, spec contra status, nomes, labels, schema e campos imutáveis.
+- **apiVersion**: 7 passos, grupo e versão, descoberta, alpha/beta/estável, conversão e depreciação.
+- **Labels e seletores**: 8 passos, igualdade, conjunto, seletor de campo e o rótulo errado que derruba o tráfego.
+- **Namespaces**: 7 passos, escopo de nome, DNS entre namespaces, quota e o que namespace não é.
+- **Donos e finalizers**: 7 passos, ownerReferences, cascata, Terminating preso e objetos órfãos.
+- **Apply**: 8 passos, create contra apply, gerentes de campo, conflito, force e prune.
 
 **Arquétipos de cena**
 
