@@ -37,7 +37,7 @@ O validador checa o schema da lição: ids únicos, capítulos válidos, entidad
 
 ## Escopo
 
-Protótipo de formato, não produto final. Treze lições prontas, em três partes:
+Protótipo de formato, não produto final. Dezoito lições prontas, em quatro partes:
 
 **Parte 01, O problema**
 
@@ -54,6 +54,14 @@ Protótipo de formato, não produto final. Treze lições prontas, em três part
 - **O controller manager**: 8 passos, laços que comparam desejado e observado, cadeia de donos e eleição de líder.
 - **O cloud controller manager**: 7 passos, a fronteira com o provedor: nó inicializado, rotas e balanceador.
 - **Quando o control plane cai**: 8 passos, o que continua, o que para e como o cluster volta.
+
+**Parte 03, O nó**
+
+- **O nó**: 8 passos, do registro ao cordon: capacidade, alocável, endereço, rótulos e NotReady.
+- **O kubelet**: 7 passos, o agente do nó: watch, volumes, runtime, sondas, relatório e autonomia.
+- **O runtime**: 7 passos, o contrato CRI: pull, sandbox, cgroups, troca de runtime e queda.
+- **kube-proxy**: 7 passos, o IP virtual do Service virando regra no kernel, com DNAT e endpoints.
+- **O ciclo de vida do nó**: 7 passos, condições, Lease, taint de NoExecute, pressão e despejo.
 
 **Arquétipos de cena**
 
