@@ -121,6 +121,11 @@
   .ent.st-new .top{stroke:var(--rust);stroke-width:2;stroke-dasharray:3 3}
   .ent.pulse{animation:pulse 1.2s ease-in-out infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+  #camera{transform-box:view-box;transform-origin:0 0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .ent{transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .3s ease}
+  .link-g{transition:opacity .3s ease}
+  .card-box{animation:fade-in .3s ease both}
+  @keyframes fade-in{from{opacity:0}to{opacity:1}}
   .card-shape{fill:var(--card);stroke:var(--line2);stroke-width:1}
   .card-title{font-family:var(--font);font-size:12px;font-weight:700;fill:var(--ink)}
   .card-line{font-family:var(--font);font-size:10.5px;fill:var(--ink2)}
@@ -193,10 +198,13 @@
             <path d="M0,0 L10,5 L0,10 z" fill="var(--muted)"/>
           </marker>
         </defs>
-        <g id="grid"></g>
-        <g id="links"></g>
-        <g id="ents"></g>
-        <g id="flows"></g>
+        <g id="camera">
+          <g id="grid"></g>
+          <g id="links"></g>
+          <g id="ents"></g>
+          <g id="flows"></g>
+        </g>
+        <g id="hud"></g>
       </svg>
       <div class="legend" id="legend"></div>
       <div class="sources" id="sources"></div>

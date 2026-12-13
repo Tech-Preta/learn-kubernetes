@@ -122,6 +122,7 @@ Um link só aparece se o passo o listar em `scene.links`, e as duas pontas preci
 | `scene.status` | mapa `entidade → estado`; o motor aplica a classe `st-<estado>` |
 | `scene.pulse` | entidades que piscam; use em no máximo 2 por passo |
 | `scene.card` | `{title, lines[]}`; no máximo 6 linhas curtas |
+| `scene.view` | opcional; `{x, y, z?, zoom}` fixa centro e zoom da câmera em vez do enquadramento automático; `zoom` em `(0.2, 3]` |
 
 ## Invariantes verificadas
 
