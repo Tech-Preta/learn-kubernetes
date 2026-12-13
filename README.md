@@ -37,7 +37,7 @@ O validador checa o schema da lição: ids únicos, capítulos válidos, entidad
 
 ## Escopo
 
-Protótipo de formato, não produto final. Trinta e cinco lições prontas, em sete partes:
+Protótipo de formato, não produto final. Quarenta e duas lições prontas, em oito partes:
 
 **Parte 01, O problema**
 
@@ -88,6 +88,16 @@ Protótipo de formato, não produto final. Trinta e cinco lições prontas, em s
 - **DaemonSet**: 7 passos, um por nó, toleration, nó novo e o nó que fica sem agente.
 - **Job e CronJob**: 8 passos, conclusão, paralelismo, backoffLimit e idempotência.
 - **HPA**: 7 passos, métrica, a conta, estabilização, request e efeito sanfona.
+
+**Parte 07, Rede**
+
+- **A rede plana**: 7 passos, os três requisitos, CNI, IP por Pod, rotas e Pod sem plugin.
+- **Service**: 8 passos, ClusterIP virtual, endpoints, NodePort/LoadBalancer, headless e Service sem endpoint.
+- **EndpointSlice**: 7 passos, fatias, o rótulo do Service, condições por endereço e consumidores.
+- **kube-proxy**: 7 passos, DNAT, iptables contra IPVS, janela de atraso e ordem de diagnóstico.
+- **DNS do cluster**: 7 passos, nome completo, search, encaminhamento externo e falha de resolução.
+- **Ingress e Gateway API**: 7 passos, host e caminho, TLS, controller ausente e separação de papéis.
+- **NetworkPolicy**: 7 passos, padrão aberto, seletor, união de políticas e o que ela não controla.
 
 **Arquétipos de cena**
 

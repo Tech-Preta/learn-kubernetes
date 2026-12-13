@@ -2,7 +2,7 @@
 
 ## Estado atual
 
-Trinta e cinco lições prontas, o motor de cena com transições e o validador. As partes 01 a 06 estão concluídas; as partes 07 e 08 têm 1 de 7 ou 6.
+Quarenta e duas lições prontas, o motor de cena com transições e o validador. As partes 01 a 07 estão concluídas; a parte 08 tem 1 de 6.
 
 | # | Parte | Lições | Docs de origem | Estado |
 |---|---|---|---|---|
@@ -12,7 +12,7 @@ Trinta e cinco lições prontas, o motor de cena com transições e o validador.
 | 04 | Modelo de objetos | 6 | Objects, API, labels/selectors, namespaces, owners, server-side apply | 6 de 6 |
 | 05 | Pods | 6 | Pods, lifecycle, init/sidecar/ephemeral, probes, QoS, disruptions | 6 de 6 |
 | 06 | Workloads | 6 | Deployment, ReplicaSet, StatefulSet, DaemonSet, Job/CronJob, HPA | 6 de 6 |
-| 07 | Rede | 7 | CNI, Service, EndpointSlice, kube-proxy, CoreDNS, Ingress/Gateway API, NetworkPolicy | 1 de 7 |
+| 07 | Rede | 7 | CNI, Service, EndpointSlice, kube-proxy, CoreDNS, Ingress/Gateway API, NetworkPolicy | 7 de 7 |
 | 08 | Armazenamento | 6 | Volumes, PV/PVC, StorageClass, CSI, provisionamento dinâmico, snapshots | 1 de 6 |
 | 09 | Configuração e Secrets | 5 | ConfigMap, Secret, env/volumes, encryption at rest, KMS | — |
 | 10 | Scheduling e recursos | 7 | requests/limits, affinity, taints/tolerations, topology spread, priority, eviction, DRA | — |
@@ -52,10 +52,11 @@ Concluído. Rede e volume não pediram primitivo novo; o único código novo foi
 - [x] Parte 03: O nó (5 lições).
 - [x] Parte 05: Pods completo (6 lições).
 - [x] Parte 06: Workloads (6 lições).
+- [x] Parte 07: Rede (7 lições).
 - [x] Índice navegável entre lições.
 - [ ] Busca `⌘K` sobre títulos de lição e passos.
 
-Critério: 35 lições publicadas, todas com fonte e `alt`, e nenhuma afirmação sem link.
+Critério: 42 lições publicadas, todas com fonte e `alt`, e nenhuma afirmação sem link.
 
 ### M3 — Produto
 
