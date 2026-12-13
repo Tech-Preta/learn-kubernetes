@@ -130,7 +130,16 @@
     secrets: { label: "Secrets" },
     consumers: { label: "Consumidores" },
     encrypted: { label: "Cifrados" },
-    calls: { label: "Chamadas" }
+    calls: { label: "Chamadas" },
+    matched: { label: "Compatíveis" },
+    taints: { label: "Taints" },
+    zones: { label: "Zonas" },
+    priorities: { label: "Prioridades" },
+    preemptions: { label: "Preempções" },
+    evictions: { label: "Despejos" },
+    devices: { label: "Dispositivos" },
+    pending: { label: "Pendentes" },
+    events: { label: "Eventos" }
   };
 
   const ANCHOR = { node: 46, pod: 34, db: 50, ring: 10, user: 38 };

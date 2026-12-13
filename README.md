@@ -37,7 +37,7 @@ O validador checa o schema da lição: ids únicos, capítulos válidos, entidad
 
 ## Escopo
 
-Protótipo de formato, não produto final. Cinquenta e três lições prontas, em dez partes:
+Protótipo de formato, não produto final. Sessenta lições prontas, em onze partes:
 
 **Parte 01, O problema**
 
@@ -115,6 +115,16 @@ Protótipo de formato, não produto final. Cinquenta e três lições prontas, e
 - **Ambiente contra volume**: 6 passos, o que é fixado, sincronização, recarga e hash no template.
 - **Criptografia em repouso**: 7 passos, etcd em texto, EncryptionConfiguration, ordem dos provedores e regravação.
 - **KMS**: 7 passos, plugin, cifra de envelope, indisponibilidade, cache e backup dependente da chave.
+
+**Parte 10, Scheduling e recursos**
+
+- **Onde o Pod pode ir**: 7 passos, nodeSelector, afinidade obrigatória e preferida, anti-afinidade e FailedScheduling.
+- **Taints**: 7 passos, chave/valor/efeito, os três efeitos, toleration não escolhe, nó ocioso e tolerationSeconds.
+- **Espalhar, não empilhar**: 7 passos, maxSkew, domínio por zona ou nó, DoNotSchedule e combinação com afinidade.
+- **Prioridade e preempção**: 7 passos, fila, preempção, o despejado que volta, classes de sistema e inflação de prioridade.
+- **Pressão de nó e despejo**: 7 passos, condições, ordem por QoS, evento Evicted, reserva de sistema.
+- **DRA**: 7 passos, o limite do request inteiro, ResourceClaim, driver, compartilhamento e claim não alocado.
+- **O Pod que não agenda**: 7 passos, Pending, três famílias de causa, leitura do evento e o que não é scheduler.
 
 **Arquétipos de cena**
 
