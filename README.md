@@ -37,7 +37,7 @@ O validador checa o schema da lição: ids únicos, capítulos válidos, entidad
 
 ## Escopo
 
-Protótipo de formato, não produto final. Vinte e nove lições prontas, em seis partes:
+Protótipo de formato, não produto final. Trinta e cinco lições prontas, em sete partes:
 
 **Parte 01, O problema**
 
@@ -79,6 +79,15 @@ Protótipo de formato, não produto final. Vinte e nove lições prontas, em sei
 - **Sondas**: 7 passos, vivacidade, prontidão, startup e a sonda que derruba tudo.
 - **Requests, limits e QoS**: 7 passos, reserva contra teto, três classes, OOMKilled e throttling.
 - **Interrupções e orçamento**: 7 passos, involuntária contra voluntária, PDB e drain travado.
+
+**Parte 06, Workloads**
+
+- **Deployment**: 7 passos, ReplicaSet por versão, maxSurge, rollback e rollout travado.
+- **ReplicaSet**: 7 passos, contagem por seletor, adoção, reposição e por que não usar direto.
+- **StatefulSet**: 7 passos, nome estável, DNS por réplica, ordem e volume próprio.
+- **DaemonSet**: 7 passos, um por nó, toleration, nó novo e o nó que fica sem agente.
+- **Job e CronJob**: 8 passos, conclusão, paralelismo, backoffLimit e idempotência.
+- **HPA**: 7 passos, métrica, a conta, estabilização, request e efeito sanfona.
 
 **Arquétipos de cena**
 
