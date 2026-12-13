@@ -25,7 +25,7 @@ window.LESSONS = Object.assign(window.LESSONS || {}, {
 
 Cada arquivo pode registrar mais de uma lição, desde que cada chave seja o `id` da lição. O validador carrega os arquivos em um contexto isolado e checa todas as lições registradas.
 
-Um arquivo por parte, quando as lições são conceituais e compartilham vocabulário (`lesson-problem.js`, `lesson-control-plane.js`, `lesson-node.js`, `lesson-objects.js`, `lesson-pods.js`, `lesson-workloads.js`, `lesson-networking.js`, `lesson-volumes.js`, `lesson-config.js`, `lesson-scheduling.js`, `lesson-security.js`, `lesson-extension.js`, `lesson-reliability.js`), ou um arquivo por arquétipo de cena (`lesson.js`, `lesson-network.js`, `lesson-storage.js`). A ordem de carga em `index.html` define a ordem dos links no topo e a lição que abre sem `?lesson=`.
+Um arquivo por parte, quando as lições são conceituais e compartilham vocabulário (`lesson-problem.js`, `lesson-control-plane.js`, `lesson-node.js`, `lesson-objects.js`, `lesson-pods.js`, `lesson-workloads.js`, `lesson-networking.js`, `lesson-volumes.js`, `lesson-config.js`, `lesson-scheduling.js`, `lesson-security.js`, `lesson-extension.js`, `lesson-reliability.js`, `lesson-systems.js`), ou um arquivo por arquétipo de cena (`lesson.js`, `lesson-network.js`, `lesson-storage.js`). A ordem de carga em `index.html` define a ordem dos links no topo e a lição que abre sem `?lesson=`.
 
 ## Campos da lição
 

@@ -37,7 +37,7 @@ O validador checa o schema da lição: ids únicos, capítulos válidos, entidad
 
 ## Escopo
 
-Protótipo de formato, não produto final. Setenta e nove lições prontas, em quatorze partes:
+Protótipo de formato, não produto final. Oitenta e três lições prontas, em quatorze partes:
 
 **Parte 01, O problema**
 
@@ -153,6 +153,13 @@ Protótipo de formato, não produto final. Setenta e nove lições prontas, em q
 - **Métrica, log e evento**: 7 passos, a pergunta de cada sinal, cardinalidade, retenção de evento e alerta em sintoma.
 - **Recuperação de desastre**: 7 passos, RTO e RPO, inventário, ordem do restore, volume perdido e ensaio.
 - **Manutenção sem derrubar**: 7 passos, cordon, drain, orçamento de interrupção, PDB que trava e saída graciosa.
+
+**Parte 14, Sistemas inteiros**
+
+- **A vida de um apply**: 8 passos, arquivo, portões do API server, etcd, controlador, scheduler, kubelet e o retorno antes da readiness.
+- **O que quebra, camada por camada**: 7 passos, DNS, endpoints, readiness, imagem, recurso e o sintoma que engana.
+- **Investigar na ordem certa**: 7 passos, get, describe, evento, log e exec, do barato ao caro.
+- **O scorecard de um sistema**: 8 passos, workload, rede, dado, acesso, operação e o limite da própria nota.
 
 **Arquétipos de cena**
 
