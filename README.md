@@ -19,7 +19,9 @@ Ou sirva a pasta, se preferir:
 python3 -m http.server 8765 --directory prototype
 ```
 
-Controles: `←`/`→` navega, `Espaço` pausa o tráfego, `R` repete a cena, `#step-7` abre um passo direto.
+Controles: `←`/`→` navega, `Espaço` pausa o tráfego, `R` repete a cena, `#step-7` abre um passo direto, `⌘K`/`Ctrl+K` busca lição e passo.
+
+Idioma: `?lang=en` ou o seletor PT/EN no topo. A escolha persiste e não recarrega a página; o hash continua valendo.
 
 ## Validar o conteúdo
 
@@ -27,7 +29,7 @@ Controles: `←`/`→` navega, `Espaço` pausa o tráfego, `R` repete a cena, `#
 node prototype/check.mjs prototype/lesson*.js
 ```
 
-O validador checa o schema da lição: ids únicos, capítulos válidos, entidades visíveis, links com pontas visíveis, fluxos sobre links desenhados, métricas numéricas e objetivos dentro do intervalo. Roda em CI a cada push.
+O validador checa o schema da lição: ids únicos, capítulos válidos, entidades visíveis, links com pontas visíveis, fluxos sobre links desenhados, métricas numéricas e objetivos dentro do intervalo. Também confere os dicionários: mesmas chaves em cada idioma, rótulo de métrica e de capítulo para todo uso, e tradução apontando passo existente. Roda em CI a cada push.
 
 ## Documentação
 
@@ -160,6 +162,8 @@ Protótipo de formato, não produto final. Oitenta e três lições prontas, em 
 - **O que quebra, camada por camada**: 7 passos, DNS, endpoints, readiness, imagem, recurso e o sintoma que engana.
 - **Investigar na ordem certa**: 7 passos, get, describe, evento, log e exec, do barato ao caro.
 - **O scorecard de um sistema**: 8 passos, workload, rede, dado, acesso, operação e o limite da própria nota.
+
+A parte 14 está traduzida para inglês. As demais lições exibem o original em pt-BR e avisam isso na interface; a tradução entra aos poucos em `prototype/text-en.js`, sem tocar na cena.
 
 **Arquétipos de cena**
 

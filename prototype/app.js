@@ -3,8 +3,50 @@
 
   const registry = window.LESSONS || (window.LESSON ? { [window.LESSON.id]: window.LESSON } : {});
   const lessonKeys = Object.keys(registry);
-  const requested = new URLSearchParams(location.search).get("lesson");
-  const data = registry[requested] || registry[lessonKeys[0]];
+  const params = new URLSearchParams(location.search);
+  const requested = params.get("lesson");
+  const source = registry[requested] || registry[lessonKeys[0]];
+
+  const LANG_KEY = "k8s-pod:lang";
+  const DICT = window.I18N || { "pt-BR": { ui: {}, chapters: {}, metrics: {} } };
+  const TEXTS = window.LESSON_TEXT || {};
+  let lang = params.get("lang") || localStorage.getItem(LANG_KEY) || "pt-BR";
+  if (!DICT[lang]) lang = "pt-BR";
+  let t = DICT[lang];
+  let data = localize(source, lang);
+
+  function fill(key, vars) {
+    return String(key).replace(/\{(\w+)\}/g, (_, k) => (vars && vars[k] != null ? vars[k] : ""));
+  }
+
+  // Texto vive no arquivo de tradução; a cena nunca é duplicada.
+  function localize(lesson, l) {
+    const over = (TEXTS[l] || {})[lesson.id];
+    if (!over) return lesson;
+    const steps = over.steps || {};
+    return {
+      ...lesson,
+      title: over.title || lesson.title,
+      summary: over.summary || lesson.summary,
+      legend: lesson.legend.map((x) => ({ ...x, label: (over.legend || {})[x.id] || x.label })),
+      world: Object.fromEntries(
+        Object.entries(lesson.world).map(([id, e]) => [id, (over.labels || {})[id] ? { ...e, label: over.labels[id] } : e])
+      ),
+      goals: lesson.goals.map((g, i) => ({ ...g, text: (over.goals || [])[i] || g.text })),
+      steps: lesson.steps.map((s) => {
+        const o = steps[s.id];
+        if (!o) return s;
+        return {
+          ...s,
+          title: o.title || s.title,
+          body: o.body || s.body,
+          changes: o.changes || s.changes,
+          sources: s.sources.map((src, i) => ({ ...src, label: (o.sources || [])[i] || src.label })),
+          scene: { ...s.scene, alt: o.alt || s.scene.alt, card: o.card || s.scene.card }
+        };
+      })
+    };
+  }
   const SVG = "http://www.w3.org/2000/svg";
   const $ = (s) => document.querySelector(s);
   const layers = {
@@ -28,153 +70,16 @@
   const flows = [];
   let last = performance.now();
 
-  const CHAPTERS = {
-    setup: { label: "Cenário", color: "var(--sand2)" },
-    problem: { label: "Problema", color: "var(--rust)" },
-    technique: { label: "Técnica", color: "var(--violet2)" },
-    insight: { label: "Insight", color: "var(--green2)" },
-    solution: { label: "Solução", color: "var(--green2)" },
-    tradeoff: { label: "Trade-off", color: "var(--rust)" },
-    recap: { label: "Recap", color: "var(--muted)" }
+  const CHAPTER_COLOR = {
+    setup: "var(--sand2)",
+    problem: "var(--rust)",
+    technique: "var(--violet2)",
+    insight: "var(--green2)",
+    solution: "var(--green2)",
+    tradeoff: "var(--rust)",
+    recap: "var(--muted)"
   };
 
-  const METRICS = {
-    podsReady: { label: "Pods prontos" },
-    traffic: { label: "Tráfego" },
-    restarts: { label: "Reinícios" },
-    dns: { label: "Resoluções DNS" },
-    conns: { label: "Conexões" },
-    backends: { label: "Backends" },
-    claims: { label: "Claims" },
-    mounts: { label: "Volumes montados" },
-    gib: { label: "GiB" },
-    servers: { label: "Servidores" },
-    manualSteps: { label: "Passos manuais" },
-    configs: { label: "Configurações" },
-    desired: { label: "Desejados" },
-    observed: { label: "Observados" },
-    covered: { label: "Cobertos" },
-    gaps: { label: "Lacunas" },
-    expectations: { label: "Expectativas" },
-    healthy: { label: "Saudáveis" },
-    requests: { label: "Pedidos" },
-    watches: { label: "Watches" },
-    objects: { label: "Objetos" },
-    keys: { label: "Chaves" },
-    members: { label: "Membros" },
-    writes: { label: "Escritas" },
-    pending: { label: "Pendentes" },
-    candidates: { label: "Candidatos" },
-    binds: { label: "Vínculos" },
-    pods: { label: "Pods" },
-    containers: { label: "Contêineres" },
-    probes: { label: "Sondas" },
-    apis: { label: "API servers" },
-    loops: { label: "Laços" },
-    replicas: { label: "Réplicas" },
-    nodes: { label: "Nós" },
-    routes: { label: "Rotas" },
-    loadBalancers: { label: "Balanceadores" },
-    conditions: { label: "Condições" },
-    images: { label: "Imagens" },
-    pulls: { label: "Downloads" },
-    services: { label: "Services" },
-    endpoints: { label: "Endpoints" },
-    rules: { label: "Regras" },
-    evictions: { label: "Despejos" },
-    fields: { label: "Campos" },
-    rejected: { label: "Recusados" },
-    groups: { label: "Grupos" },
-    versions: { label: "Versões" },
-    deprecated: { label: "Depreciados" },
-    matched: { label: "Selecionados" },
-    labels: { label: "Rótulos" },
-    namespaces: { label: "Namespaces" },
-    quotas: { label: "Quotas" },
-    owners: { label: "Donos" },
-    finalizers: { label: "Finalizers" },
-    managers: { label: "Gerentes" },
-    conflicts: { label: "Conflitos" },
-    volumes: { label: "Volumes" },
-    ips: { label: "IPs" },
-    init: { label: "Init" },
-    sidecars: { label: "Sidecars" },
-    ready: { label: "Prontos" },
-    limits: { label: "Limites" },
-    oom: { label: "OOMKilled" },
-    budget: { label: "Orçamento" },
-    disruptions: { label: "Interrupções" },
-    available: { label: "Disponíveis" },
-    revisions: { label: "Revisões" },
-    ordinals: { label: "Ordinais" },
-    jobs: { label: "Jobs" },
-    completions: { label: "Conclusões" },
-    failures: { label: "Falhas" },
-    target: { label: "Alvo" },
-    current: { label: "Atual" },
-    vips: { label: "IPs virtuais" },
-    slices: { label: "Fatias" },
-    queries: { label: "Consultas" },
-    hosts: { label: "Hosts" },
-    tls: { label: "TLS" },
-    policies: { label: "Políticas" },
-    allows: { label: "Permissões" },
-    ephemeral: { label: "Efêmeros" },
-    bound: { label: "Vinculados" },
-    classes: { label: "Classes" },
-    provisioners: { label: "Provisioners" },
-    drivers: { label: "Drivers" },
-    provisioned: { label: "Provisionados" },
-    snapshots: { label: "Snapshots" },
-    configmaps: { label: "ConfigMaps" },
-    secrets: { label: "Secrets" },
-    consumers: { label: "Consumidores" },
-    encrypted: { label: "Cifrados" },
-    calls: { label: "Chamadas" },
-    matched: { label: "Compatíveis" },
-    taints: { label: "Taints" },
-    zones: { label: "Zonas" },
-    priorities: { label: "Prioridades" },
-    preemptions: { label: "Preempções" },
-    evictions: { label: "Despejos" },
-    devices: { label: "Dispositivos" },
-    pending: { label: "Pendentes" },
-    events: { label: "Eventos" },
-    identities: { label: "Identidades" },
-    denied: { label: "Negados" },
-    roles: { label: "Roles" },
-    bindings: { label: "Bindings" },
-    verbs: { label: "Verbos" },
-    accounts: { label: "Contas" },
-    tokens: { label: "Tokens" },
-    webhooks: { label: "Webhooks" },
-    plugins: { label: "Plugins" },
-    levels: { label: "Níveis" },
-    violations: { label: "Violações" },
-    caps: { label: "Capabilities" },
-    uids: { label: "UIDs" },
-    digests: { label: "Digests" },
-    signatures: { label: "Assinaturas" },
-    crds: { label: "CRDs" },
-    reconciles: { label: "Reconciliações" },
-    apiservices: { label: "APIServices" },
-    operators: { label: "Operators" },
-    recoveries: { label: "Recuperações" },
-    surge: { label: "Surge" },
-    skew: { label: "Skew" },
-    quorum: { label: "Quórum" },
-    metrics: { label: "Métricas" },
-    logs: { label: "Logs" },
-    rto: { label: "RTO (min)" },
-    rpo: { label: "RPO (min)" },
-    restores: { label: "Restaurações" },
-    applies: { label: "Applies" },
-    stages: { label: "Etapas" },
-    layers: { label: "Camadas" },
-    symptoms: { label: "Sintomas" },
-    checks: { label: "Verificações" },
-    score: { label: "Nota" }
-  };
 
   const ANCHOR = { node: 46, pod: 34, db: 50, ring: 10, user: 38 };
 
@@ -379,20 +284,16 @@
   }
 
   function updateText(step) {
-    const ch = CHAPTERS[step.chapter] || CHAPTERS.technique;
     const eyebrow = $("#eyebrow");
-    eyebrow.textContent = `${ch.label} · passo ${state.i + 1} de ${data.steps.length}`;
-    eyebrow.style.setProperty("--chip", ch.color);
+    eyebrow.textContent = `${t.chapters[step.chapter] || t.chapters.technique} · ${t.ui.step} ${state.i + 1} ${t.ui.of} ${data.steps.length}`;
+    eyebrow.style.setProperty("--chip", CHAPTER_COLOR[step.chapter] || CHAPTER_COLOR.technique);
     $("#title").textContent = step.title;
     $("#body").innerHTML = step.body.map((p) => `<p>${p}</p>`).join("");
     $("#changes").innerHTML = step.changes
       .map((c) => `<li class="${c.startsWith("+") ? "plus" : "warn"}">${c}</li>`)
       .join("");
     $("#metrics").innerHTML = data.metrics
-      .map((k) => {
-        const m = METRICS[k] || { label: k };
-        return `<span class="metric"><b>${step.metrics[k]}</b><small>${m.label}</small></span>`;
-      })
+      .map((k) => `<span class="metric"><b>${step.metrics[k]}</b><small>${t.metrics[k] || k}</small></span>`)
       .join("");
     $("#goals").innerHTML = data.goals
       .map((g) => {
@@ -405,15 +306,21 @@
     $("#sources").innerHTML = step.sources
       .map((s) => `<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label}</a>`)
       .join("");
+    $("#sources").dataset.label = t.ui.source;
     $("#scene-desc").textContent = step.scene.alt;
+    $("#scene-title").textContent = fill(t.ui.sceneTitle, { title: data.title });
     $("#counter").textContent = `${String(state.i + 1).padStart(2, "0")} / ${String(data.steps.length).padStart(2, "0")}`;
     $("#prev").disabled = state.i === 0;
     $("#next").disabled = state.i === data.steps.length - 1;
     $("#progress").style.width = `${((state.i + 1) / data.steps.length) * 100}%`;
     $("#dots").innerHTML = data.steps
-      .map((s, j) => `<button class="dot ${j === state.i ? "is-on" : ""}" type="button" data-j="${j}" aria-label="Passo ${j + 1}: ${s.title}" aria-current="${j === state.i ? "step" : "false"}"></button>`)
+      .map((s, j) => `<button class="dot ${j === state.i ? "is-on" : ""}" type="button" data-j="${j}" aria-label="${fill(t.ui.dotAria, { n: j + 1, title: s.title })}" aria-current="${j === state.i ? "step" : "false"}"></button>`)
       .join("");
     document.title = `${step.title} · ${data.title}`;
+    $("#legend").innerHTML = data.legend
+      .map((l) => `<span><i style="background:${l.color}"></i>${esc(l.label)}</span>`)
+      .join("");
+    $("#fallback").hidden = !(lang !== "pt-BR" && !(TEXTS[lang] || {})[source.id]);
   }
 
   function frame(step) {
@@ -522,9 +429,17 @@
     updateText(step);
   }
 
+  function stepUrl(i) {
+    const q = new URLSearchParams(location.search);
+    if (lang !== "pt-BR") q.set("lang", lang);
+    else q.delete("lang");
+    const qs = q.toString();
+    return `${qs ? `?${qs}` : ""}#step-${i + 1}`;
+  }
+
   function go(i) {
     state.i = Math.max(0, Math.min(data.steps.length - 1, i));
-    history.replaceState(null, "", `#step-${state.i + 1}`);
+    history.replaceState(null, "", stepUrl(state.i));
     render();
   }
 
@@ -536,34 +451,137 @@
   function setPause(p) {
     state.paused = p;
     const b = $("#pause");
-    b.textContent = p ? "Retomar" : "Pausar";
+    b.textContent = p ? t.ui.resume : t.ui.pause;
     b.setAttribute("aria-pressed", String(p));
   }
 
   const THEME_KEY = "k8s-pod:theme";
 
-  function setTheme(t) {
-    document.documentElement.dataset.theme = t;
-    localStorage.setItem(THEME_KEY, t);
-    $("#theme").textContent = t === "dark" ? "Claro" : "Escuro";
+  function setTheme(mode) {
+    document.documentElement.dataset.theme = mode;
+    localStorage.setItem(THEME_KEY, mode);
+    $("#theme").textContent = mode === "dark" ? t.ui.themeLight : t.ui.themeDark;
   }
 
-  const savedTheme = localStorage.getItem(THEME_KEY);
-  const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
-  setTheme(savedTheme || (prefersDark ? "dark" : "light"));
+  function applyStatic() {
+    document.documentElement.lang = lang;
+    for (const n of document.querySelectorAll("[data-i18n]")) n.textContent = t.ui[n.dataset.i18n];
+    for (const n of document.querySelectorAll("[data-i18n-aria]")) n.setAttribute("aria-label", t.ui[n.dataset.i18nAria]);
+    $("#lessons").setAttribute("aria-label", t.ui.lessonsNav);
+    $("#theme").textContent = document.documentElement.dataset.theme === "dark" ? t.ui.themeLight : t.ui.themeDark;
+    $("#fallback").textContent = t.ui.fallback;
+    $("#palette-hint").textContent = t.ui.searchHint;
+    $("#palette-input").setAttribute("placeholder", t.ui.searchPlaceholder);
+    for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+    setPause(state.paused);
+  }
 
-  $("#legend").innerHTML = data.legend
-    .map((l) => `<span><i style="background:${l.color}"></i>${l.label}</span>`)
-    .join("");
+  function lessonHref(key) {
+    return `?lesson=${key}${lang !== "pt-BR" ? `&lang=${lang}` : ""}`;
+  }
 
-  const lessonsNav = $("#lessons");
-  if (lessonsNav) {
-    lessonsNav.innerHTML = lessonKeys
-      .map((key) => {
-        const on = registry[key] === data;
-        return `<a class="btn" href="?lesson=${key}"${on ? ' aria-current="page"' : ""}>${registry[key].title}</a>`;
+  function buildNav() {
+    const nav = $("#lessons");
+    nav.textContent = "";
+    for (const key of lessonKeys) {
+      const a = document.createElement("a");
+      a.className = "btn";
+      a.href = lessonHref(key);
+      a.textContent = localize(registry[key], lang).title;
+      if (key === source.id) a.setAttribute("aria-current", "page");
+      nav.append(a);
+    }
+  }
+
+  function setLang(next) {
+    if (!DICT[next] || next === lang) return;
+    lang = next;
+    t = DICT[next];
+    localStorage.setItem(LANG_KEY, next);
+    data = localize(source, lang);
+    drawn.clear();
+    linksDrawn.clear();
+    layers.ents.innerHTML = "";
+    layers.links.innerHTML = "";
+    camera = "";
+    history.replaceState(null, "", stepUrl(state.i));
+    applyStatic();
+    buildNav();
+    buildIndex();
+    render();
+  }
+
+  const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let index = [];
+  let hits = [];
+  let active = 0;
+  let opener = null;
+
+  function buildIndex() {
+    index = [];
+    for (const key of lessonKeys) {
+      const L = localize(registry[key], lang);
+      index.push({ lesson: key, step: -1, title: L.title, sub: L.summary });
+      L.steps.forEach((s, i) => index.push({ lesson: key, step: i, title: s.title, sub: L.title }));
+    }
+    for (const it of index) {
+      it.head = norm(it.title);
+      it.body = norm(it.sub);
+    }
+  }
+
+  function search(q) {
+    const n = norm(q.trim());
+    if (!n) return [];
+    const pre = [];
+    const mid = [];
+    for (const it of index) {
+      if (it.head.startsWith(n)) pre.push(it);
+      else if (it.head.includes(n) || it.body.includes(n)) mid.push(it);
+    }
+    return pre.concat(mid).slice(0, 24);
+  }
+
+  function renderHits() {
+    const list = $("#palette-list");
+    if (!hits.length) {
+      list.innerHTML = `<li class="palette-empty">${esc(t.ui.searchEmpty)}</li>`;
+      $("#palette-input").removeAttribute("aria-activedescendant");
+      return;
+    }
+    list.innerHTML = hits
+      .map((it, i) => {
+        const kind = it.step < 0 ? t.ui.searchLesson : fill(t.ui.searchStep, { n: it.step + 1 });
+        return `<li role="option" id="palette-opt-${i}" class="palette-item${i === active ? " is-on" : ""}" data-i="${i}" aria-selected="${i === active}">` +
+          `<span class="palette-kind">${esc(kind)}</span><b>${esc(it.title)}</b><small>${esc(it.sub)}</small></li>`;
       })
       .join("");
+    $("#palette-input").setAttribute("aria-activedescendant", `palette-opt-${active}`);
+  }
+
+  function openPalette() {
+    opener = document.activeElement;
+    hits = [];
+    active = 0;
+    $("#palette").hidden = false;
+    $("#search-btn").setAttribute("aria-expanded", "true");
+    $("#palette-input").value = "";
+    renderHits();
+    $("#palette-input").focus();
+  }
+
+  function closePalette() {
+    $("#palette").hidden = true;
+    $("#search-btn").setAttribute("aria-expanded", "false");
+    if (opener && opener !== document.body && opener.focus) opener.focus();
+    else $("#search-btn").focus();
+  }
+
+  function openResult(it) {
+    closePalette();
+    if (it.lesson === source.id) go(Math.max(0, it.step));
+    else location.href = `${lessonHref(it.lesson)}${it.step >= 0 ? `#step-${it.step + 1}` : ""}`;
   }
 
   $("#prev").addEventListener("click", () => go(state.i - 1));
@@ -580,6 +598,38 @@
   $("#theme").addEventListener("click", () => {
     setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
   });
+  $("#search-btn").addEventListener("click", openPalette);
+  $("#palette").addEventListener("click", (e) => {
+    if (e.target.id === "palette") closePalette();
+  });
+  $("#palette-input").addEventListener("input", (e) => {
+    hits = search(e.target.value);
+    active = 0;
+    renderHits();
+  });
+  $("#palette-list").addEventListener("click", (e) => {
+    const li = e.target.closest(".palette-item");
+    if (li) openResult(hits[Number(li.dataset.i)]);
+  });
+  $("#palette").addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closePalette();
+    } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!hits.length) return;
+      active = (active + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length;
+      renderHits();
+      const on = $(`#palette-opt-${active}`);
+      if (on) on.scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (hits[active]) openResult(hits[active]);
+    }
+  });
+  for (const b of document.querySelectorAll("[data-lang]")) {
+    b.addEventListener("click", () => setLang(b.dataset.lang));
+  }
 
   window.addEventListener("hashchange", () => {
     const i = readHash();
@@ -590,7 +640,14 @@
   });
 
   window.addEventListener("keydown", (e) => {
-    if (e.target.closest("input, textarea, select")) return;
+    if ((e.metaKey || e.ctrlKey) && (e.key === "k" || e.key === "K")) {
+      e.preventDefault();
+      if ($("#palette").hidden) openPalette();
+      else closePalette();
+      return;
+    }
+    if (!$("#palette").hidden) return;
+    if (e.target.closest && e.target.closest("input, textarea, select")) return;
     if (e.key === "ArrowRight") {
       e.preventDefault();
       go(state.i + 1);
@@ -606,7 +663,14 @@
     }
   });
 
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+  setTheme(savedTheme || (prefersDark ? "dark" : "light"));
+
   drawGrid();
+  applyStatic();
+  buildNav();
+  buildIndex();
   state.i = readHash();
   setPause(matchMedia("(prefers-reduced-motion: reduce)").matches);
   render();
