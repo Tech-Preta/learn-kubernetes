@@ -37,7 +37,7 @@ O validador checa o schema da lição: ids únicos, capítulos válidos, entidad
 
 ## Escopo
 
-Protótipo de formato, não produto final. Quarenta e duas lições prontas, em oito partes:
+Protótipo de formato, não produto final. Quarenta e oito lições prontas, em nove partes:
 
 **Parte 01, O problema**
 
@@ -98,6 +98,15 @@ Protótipo de formato, não produto final. Quarenta e duas lições prontas, em 
 - **DNS do cluster**: 7 passos, nome completo, search, encaminhamento externo e falha de resolução.
 - **Ingress e Gateway API**: 7 passos, host e caminho, TLS, controller ausente e separação de papéis.
 - **NetworkPolicy**: 7 passos, padrão aberto, seletor, união de políticas e o que ela não controla.
+
+**Parte 08, Armazenamento**
+
+- **Volumes**: 7 passos, disco do contêiner, emptyDir, hostPath e volume não é backup.
+- **PV e PVC**: 8 passos, oferta e pedido, binding, modos de acesso, reclaim policy e expansão.
+- **StorageClass**: 7 passos, o molde, provisioner, WaitForFirstConsumer e classe padrão.
+- **CSI**: 7 passos, a interface, controller e node, attach e mount, driver fora do ar.
+- **Provisionamento dinâmico**: 7 passos, a ordem dos eventos, nome derivado, pendências e retenção.
+- **Snapshots**: 7 passos, a foto, a classe, restauração, dependências e o que falta para ser backup.
 
 **Arquétipos de cena**
 
