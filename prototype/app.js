@@ -74,7 +74,14 @@
     replicas: { label: "Réplicas" },
     nodes: { label: "Nós" },
     routes: { label: "Rotas" },
-    loadBalancers: { label: "Balanceadores" }
+    loadBalancers: { label: "Balanceadores" },
+    conditions: { label: "Condições" },
+    images: { label: "Imagens" },
+    pulls: { label: "Downloads" },
+    services: { label: "Services" },
+    endpoints: { label: "Endpoints" },
+    rules: { label: "Regras" },
+    evictions: { label: "Despejos" }
   };
 
   const ANCHOR = { node: 46, pod: 34, db: 50, ring: 10, user: 38 };
