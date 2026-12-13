@@ -118,7 +118,14 @@
     hosts: { label: "Hosts" },
     tls: { label: "TLS" },
     policies: { label: "Políticas" },
-    allows: { label: "Permissões" }
+    allows: { label: "Permissões" },
+    ephemeral: { label: "Efêmeros" },
+    bound: { label: "Vinculados" },
+    classes: { label: "Classes" },
+    provisioners: { label: "Provisioners" },
+    drivers: { label: "Drivers" },
+    provisioned: { label: "Provisionados" },
+    snapshots: { label: "Snapshots" }
   };
 
   const ANCHOR = { node: 46, pod: 34, db: 50, ring: 10, user: 38 };
