@@ -125,7 +125,12 @@
     provisioners: { label: "Provisioners" },
     drivers: { label: "Drivers" },
     provisioned: { label: "Provisionados" },
-    snapshots: { label: "Snapshots" }
+    snapshots: { label: "Snapshots" },
+    configmaps: { label: "ConfigMaps" },
+    secrets: { label: "Secrets" },
+    consumers: { label: "Consumidores" },
+    encrypted: { label: "Cifrados" },
+    calls: { label: "Chamadas" }
   };
 
   const ANCHOR = { node: 46, pod: 34, db: 50, ring: 10, user: 38 };

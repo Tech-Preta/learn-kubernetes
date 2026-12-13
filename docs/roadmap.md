@@ -2,7 +2,7 @@
 
 ## Estado atual
 
-Quarenta e oito lições prontas, o motor de cena com transições e o validador. As partes 01 a 08 estão concluídas.
+Cinquenta e três lições prontas, o motor de cena com transições e o validador. As partes 01 a 09 estão concluídas.
 
 | # | Parte | Lições | Docs de origem | Estado |
 |---|---|---|---|---|
@@ -14,7 +14,7 @@ Quarenta e oito lições prontas, o motor de cena com transições e o validador
 | 06 | Workloads | 6 | Deployment, ReplicaSet, StatefulSet, DaemonSet, Job/CronJob, HPA | 6 de 6 |
 | 07 | Rede | 7 | CNI, Service, EndpointSlice, kube-proxy, CoreDNS, Ingress/Gateway API, NetworkPolicy | 7 de 7 |
 | 08 | Armazenamento | 6 | Volumes, PV/PVC, StorageClass, CSI, provisionamento dinâmico, snapshots | 6 de 6 |
-| 09 | Configuração e Secrets | 5 | ConfigMap, Secret, env/volumes, encryption at rest, KMS | — |
+| 09 | Configuração e Secrets | 5 | ConfigMap, Secret, env/volumes, encryption at rest, KMS | 5 de 5 |
 | 10 | Scheduling e recursos | 7 | requests/limits, affinity, taints/tolerations, topology spread, priority, eviction, DRA | — |
 | 11 | Segurança | 8 | AuthN, RBAC, ServiceAccounts, admission, PSS, securityContext, NetworkPolicy, supply chain | — |
 | 12 | Extensibilidade | 5 | CRDs, controllers, admission webhooks, aggregation, Operator pattern | — |
@@ -54,10 +54,11 @@ Concluído. Rede e volume não pediram primitivo novo; o único código novo foi
 - [x] Parte 06: Workloads (6 lições).
 - [x] Parte 07: Rede (7 lições).
 - [x] Parte 08: Armazenamento (6 lições).
+- [x] Parte 09: Configuração e Secrets (5 lições).
 - [x] Índice navegável entre lições.
 - [ ] Busca `⌘K` sobre títulos de lição e passos.
 
-Critério: 48 lições publicadas, todas com fonte e `alt`, e nenhuma afirmação sem link.
+Critério: 53 lições publicadas, todas com fonte e `alt`, e nenhuma afirmação sem link.
 
 ### M3 — Produto
 

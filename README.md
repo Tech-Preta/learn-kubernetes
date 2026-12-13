@@ -37,7 +37,7 @@ O validador checa o schema da lição: ids únicos, capítulos válidos, entidad
 
 ## Escopo
 
-Protótipo de formato, não produto final. Quarenta e oito lições prontas, em nove partes:
+Protótipo de formato, não produto final. Cinquenta e três lições prontas, em dez partes:
 
 **Parte 01, O problema**
 
@@ -107,6 +107,14 @@ Protótipo de formato, não produto final. Quarenta e oito lições prontas, em 
 - **CSI**: 7 passos, a interface, controller e node, attach e mount, driver fora do ar.
 - **Provisionamento dinâmico**: 7 passos, a ordem dos eventos, nome derivado, pendências e retenção.
 - **Snapshots**: 7 passos, a foto, a classe, restauração, dependências e o que falta para ser backup.
+
+**Parte 09, Configuração e Secrets**
+
+- **ConfigMap**: 7 passos, configuração fora da imagem, consumo, atualização e chave ausente.
+- **Secret**: 8 passos, base64 não é cifra, RBAC, volume contra ambiente, criptografia em repouso e rotação.
+- **Ambiente contra volume**: 6 passos, o que é fixado, sincronização, recarga e hash no template.
+- **Criptografia em repouso**: 7 passos, etcd em texto, EncryptionConfiguration, ordem dos provedores e regravação.
+- **KMS**: 7 passos, plugin, cifra de envelope, indisponibilidade, cache e backup dependente da chave.
 
 **Arquétipos de cena**
 
