@@ -23,6 +23,8 @@ Controles: `←`/`→` navega, `Espaço` pausa o tráfego, `R` repete a cena, `#
 
 Idioma: `?lang=en` ou o seletor PT/EN no topo. A escolha persiste e não recarrega a página; o hash continua valendo.
 
+Acessibilidade: `Tab` percorre tudo, o primeiro foco é o link de pular conteúdo, cada passo é anunciado por uma região viva curta e a cena tem `title`/`desc`. Contraste, alvos de toque e o que ficou aberto estão em [docs/accessibility.md](docs/accessibility.md).
+
 ## Validar o conteúdo
 
 ```bash
@@ -35,6 +37,7 @@ O validador checa o schema da lição: ids únicos, capítulos válidos, entidad
 
 - [Arquitetura](docs/architecture.md): camadas, motor de cena, orçamentos e decisões.
 - [Modelo de conteúdo](docs/content-model.md): schema da lição, invariantes e regras de autoria.
+- [Acessibilidade](docs/accessibility.md): auditoria, correções e o que fica aberto.
 - [Roadmap](docs/roadmap.md): 14 partes, milestones e critério de pronto.
 
 ## Escopo
