@@ -2,7 +2,7 @@
 
 ## Estado atual
 
-Setenta e duas lições prontas, o motor de cena com transições e o validador. As partes 01 a 12 estão concluídas.
+Setenta e nove lições prontas, o motor de cena com transições e o validador. As partes 01 a 13 estão concluídas.
 
 | # | Parte | Lições | Docs de origem | Estado |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@ Setenta e duas lições prontas, o motor de cena com transições e o validador.
 | 10 | Scheduling e recursos | 7 | requests/limits, affinity, taints/tolerations, topology spread, priority, eviction, DRA | 7 de 7 |
 | 11 | Segurança | 7 | AuthN, RBAC, ServiceAccounts, admission, PSS, securityContext, supply chain (NetworkPolicy na parte 07) | 7 de 7 |
 | 12 | Extensibilidade | 5 | CRDs, controllers, admission webhooks, aggregation, Operator pattern | 5 de 5 |
-| 13 | Confiabilidade e upgrades | 7 | self-healing, PDB, rolling updates, multi-zone, version skew, backup de etcd, observabilidade | — |
+| 13 | Confiabilidade e upgrades | 7 | self-healing, rollout, version skew, backup de etcd, observabilidade, recuperação de desastre, manutenção (PDB na parte 05, multi-zona na parte 10) | 7 de 7 |
 | 14 | Sistemas inteiros | 4 | "A vida de um apply", "A vida de uma requisição", "O que quebra", scorecard | — |
 
 Total: 14 partes, 82 lições.
@@ -58,10 +58,11 @@ Concluído. Rede e volume não pediram primitivo novo; o único código novo foi
 - [x] Parte 10: Scheduling e recursos (7 lições).
 - [x] Parte 11: Segurança (7 lições).
 - [x] Parte 12: Extensibilidade (5 lições).
+- [x] Parte 13: Confiabilidade e upgrades (7 lições).
 - [x] Índice navegável entre lições.
 - [ ] Busca `⌘K` sobre títulos de lição e passos.
 
-Critério: 72 lições publicadas, todas com fonte e `alt`, e nenhuma afirmação sem link.
+Critério: 79 lições publicadas, todas com fonte e `alt`, e nenhuma afirmação sem link.
 
 ### M3 — Produto
 
