@@ -37,7 +37,16 @@ O validador checa o schema da lição: ids únicos, capítulos válidos, entidad
 
 ## Escopo
 
-Protótipo de formato, não produto final. Três lições prontas:
+Protótipo de formato, não produto final. Sete lições prontas, em duas partes:
+
+**Parte 01, O problema**
+
+- **Um servidor, um deploy manual**: 9 passos, do `ssh` ao laço de controle.
+- **O que quebra quando são dez**: 9 passos, da frota divergente à lista de endereços que envelhece.
+- **Estado desejado**: 8 passos, do comando que não sobrevive à aplicação idempotente.
+- **O que o Kubernetes não faz**: 8 passos, o limite do contrato: build, código, dado, logs, política e custo.
+
+**Arquétipos de cena**
 
 - **A vida de um Pod**: 10 passos, do `kubectl apply` à substituição do Pod que falhou.
 - **O caminho de uma requisição**: 12 passos, do nome do Service ao DNAT no nó, com Service, EndpointSlice, CoreDNS e kube-proxy.

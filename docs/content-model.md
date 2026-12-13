@@ -25,11 +25,13 @@ window.LESSONS = Object.assign(window.LESSONS || {}, {
 
 Cada arquivo pode registrar mais de uma lição, desde que cada chave seja o `id` da lição. O validador carrega os arquivos em um contexto isolado e checa todas as lições registradas.
 
+Um arquivo por parte, quando as lições são conceituais e compartilham vocabulário (`lesson-problem.js`), ou um arquivo por arquétipo de cena (`lesson.js`, `lesson-network.js`, `lesson-storage.js`). A ordem de carga em `index.html` define a ordem dos links no topo e a lição que abre sem `?lesson=`.
+
 ## Campos da lição
 
 | Campo | Tipo | Regra |
 |---|---|---|
-| `id` | string | slug único, igual ao nome do arquivo |
+| `id` | string | slug único, igual à chave no registro |
 | `title` | string | nome curto da lição |
 | `summary` | string | uma frase, sem promessa que o texto não cumpra |
 | `minutes` | número | tempo de leitura estimado, > 0 |

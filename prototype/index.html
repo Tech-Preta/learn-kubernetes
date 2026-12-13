@@ -41,7 +41,7 @@
   .btn:hover{transform:translate(-1px,-1px);box-shadow:2px 3px 0 var(--line2)}
   .btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:1px 2px 0 var(--line2)}
   .btn[aria-current="page"]{border-color:var(--rust);color:var(--rust);box-shadow:1px 2px 0 var(--rust)}
-  .lessons{display:flex;gap:6px;flex-wrap:wrap}
+  .lessons{display:flex;gap:6px;flex-wrap:wrap;flex-basis:100%;order:3}
   .btn:focus-visible,.dot:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
   .layout{display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:18px;align-items:start}
   @media (max-width:900px){.layout{grid-template-columns:1fr}}
@@ -211,6 +211,7 @@
     </section>
   </main>
 </div>
+<script src="lesson-problem.js"></script>
 <script src="lesson.js"></script>
 <script src="lesson-network.js"></script>
 <script src="lesson-storage.js"></script>
