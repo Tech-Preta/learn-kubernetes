@@ -37,7 +37,7 @@ O validador checa o schema da lição: ids únicos, capítulos válidos, entidad
 
 ## Escopo
 
-Protótipo de formato, não produto final. Vinte e quatro lições prontas, em cinco partes:
+Protótipo de formato, não produto final. Vinte e nove lições prontas, em seis partes:
 
 **Parte 01, O problema**
 
@@ -71,6 +71,14 @@ Protótipo de formato, não produto final. Vinte e quatro lições prontas, em c
 - **Namespaces**: 7 passos, escopo de nome, DNS entre namespaces, quota e o que namespace não é.
 - **Donos e finalizers**: 7 passos, ownerReferences, cascata, Terminating preso e objetos órfãos.
 - **Apply**: 8 passos, create contra apply, gerentes de campo, conflito, force e prune.
+
+**Parte 05, Pods**
+
+- **Anatomia de um Pod**: 7 passos, rede compartilhada, contêiner de pausa, volumes e ciclo único.
+- **Init, sidecar e efêmero**: 7 passos, ordem, paralelismo, depuração e como escolher.
+- **Sondas**: 7 passos, vivacidade, prontidão, startup e a sonda que derruba tudo.
+- **Requests, limits e QoS**: 7 passos, reserva contra teto, três classes, OOMKilled e throttling.
+- **Interrupções e orçamento**: 7 passos, involuntária contra voluntária, PDB e drain travado.
 
 **Arquétipos de cena**
 
