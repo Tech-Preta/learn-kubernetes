@@ -441,6 +441,17 @@
     state.i = Math.max(0, Math.min(data.steps.length - 1, i));
     history.replaceState(null, "", stepUrl(state.i));
     render();
+    announce();
+  }
+
+  // Só o essencial vai para o leitor de tela: a cena inteira já está no alt.
+  function announce() {
+    const step = data.steps[state.i];
+    $("#announcer").textContent = fill(t.ui.announceStep, {
+      n: state.i + 1,
+      total: data.steps.length,
+      title: step.title
+    });
   }
 
   function readHash() {
@@ -472,6 +483,7 @@
     $("#fallback").textContent = t.ui.fallback;
     $("#palette-hint").textContent = t.ui.searchHint;
     $("#palette-input").setAttribute("placeholder", t.ui.searchPlaceholder);
+    $("#palette-input").setAttribute("aria-label", t.ui.searchAria);
     for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
     setPause(state.paused);
   }
@@ -509,6 +521,7 @@
     buildNav();
     buildIndex();
     render();
+    announce();
   }
 
   const norm = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -545,9 +558,11 @@
 
   function renderHits() {
     const list = $("#palette-list");
+    const status = $("#palette-status");
     if (!hits.length) {
       list.innerHTML = `<li class="palette-empty">${esc(t.ui.searchEmpty)}</li>`;
       $("#palette-input").removeAttribute("aria-activedescendant");
+      status.textContent = t.ui.searchEmpty;
       return;
     }
     list.innerHTML = hits
@@ -558,6 +573,7 @@
       })
       .join("");
     $("#palette-input").setAttribute("aria-activedescendant", `palette-opt-${active}`);
+    status.textContent = fill(t.ui.searchCount, { n: hits.length });
   }
 
   function openPalette() {
@@ -565,14 +581,17 @@
     hits = [];
     active = 0;
     $("#palette").hidden = false;
+    $(".app").inert = true;
     $("#search-btn").setAttribute("aria-expanded", "true");
     $("#palette-input").value = "";
     renderHits();
+    $("#palette-status").textContent = "";
     $("#palette-input").focus();
   }
 
   function closePalette() {
     $("#palette").hidden = true;
+    $(".app").inert = false;
     $("#search-btn").setAttribute("aria-expanded", "false");
     if (opener && opener !== document.body && opener.focus) opener.focus();
     else $("#search-btn").focus();
@@ -636,6 +655,7 @@
     if (i !== state.i) {
       state.i = i;
       render();
+      announce();
     }
   });
 
@@ -647,7 +667,8 @@
       return;
     }
     if (!$("#palette").hidden) return;
-    if (e.target.closest && e.target.closest("input, textarea, select")) return;
+    // Atalho global nunca rouba a tecla de um controle focado.
+    if (e.target.closest && e.target.closest("input, textarea, select, button, a, summary, [contenteditable]")) return;
     if (e.key === "ArrowRight") {
       e.preventDefault();
       go(state.i + 1);

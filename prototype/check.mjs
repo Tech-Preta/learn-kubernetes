@@ -133,11 +133,17 @@ if (i18n) {
     }
   }
 
+  const html = fs.readFileSync(new URL("./index.html", import.meta.url), "utf8");
+  const used = [...html.matchAll(/data-i18n(?:-aria)?="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(used.length > 10, "index.html: usa o dicionário para a interface");
+  for (const [locale, dict] of Object.entries(i18n)) {
+    for (const key of used) assert.ok(dict.ui[key], `i18n ${locale}: index.html key ${key} exists`);
+  }
+
   let translated = 0;
   for (const [locale, lessons] of Object.entries(sandbox.window.LESSON_TEXT || {})) {
     assert.ok(i18n[locale], `text ${locale}: locale exists in I18N`);
-    for (const [id, over] of Object.entries(lessons)) {
-      const lesson = registry[id];
+    for (const [id, over] of Object.entries(lessons)) {      const lesson = registry[id];
       assert.ok(lesson, `text ${locale}: lesson ${id} exists`);
       assert.ok(over.title && over.summary, `text ${locale} ${id}: title and summary`);
       if (over.goals) assert.equal(over.goals.length, lesson.goals.length, `text ${locale} ${id}: goals length`);

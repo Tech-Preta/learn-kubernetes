@@ -32,8 +32,11 @@ window.I18N = {
       "searchEmpty": "Nada encontrado",
       "searchStep": "Passo {n}",
       "searchLesson": "Lição",
+      "searchCount": "{n} resultados",
       "langAria": "Idioma",
-      "fallback": "Esta lição ainda não tem tradução em inglês; exibindo o original em pt-BR."
+      "skip": "Pular para o conteúdo",
+      "announceStep": "Passo {n} de {total}: {title}",
+      "fallback": "Esta lição ainda não tem tradução para este idioma; exibindo o original."
     },
     "chapters": {
       "setup": "Cenário",
@@ -212,7 +215,10 @@ window.I18N = {
       "searchEmpty": "Nothing found",
       "searchStep": "Step {n}",
       "searchLesson": "Lesson",
+      "searchCount": "{n} results",
       "langAria": "Language",
+      "skip": "Skip to content",
+      "announceStep": "Step {n} of {total}: {title}",
       "fallback": "This lesson has no English translation yet; showing the Portuguese original."
     },
     "chapters": {
