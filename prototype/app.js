@@ -111,7 +111,14 @@
     completions: { label: "Conclusões" },
     failures: { label: "Falhas" },
     target: { label: "Alvo" },
-    current: { label: "Atual" }
+    current: { label: "Atual" },
+    vips: { label: "IPs virtuais" },
+    slices: { label: "Fatias" },
+    queries: { label: "Consultas" },
+    hosts: { label: "Hosts" },
+    tls: { label: "TLS" },
+    policies: { label: "Políticas" },
+    allows: { label: "Permissões" }
   };
 
   const ANCHOR = { node: 46, pod: 34, db: 50, ring: 10, user: 38 };
