@@ -2,7 +2,7 @@
 
 ## Estado atual
 
-Sessenta lições prontas, o motor de cena com transições e o validador. As partes 01 a 10 estão concluídas.
+Sessenta e sete lições prontas, o motor de cena com transições e o validador. As partes 01 a 11 estão concluídas.
 
 | # | Parte | Lições | Docs de origem | Estado |
 |---|---|---|---|---|
@@ -16,7 +16,7 @@ Sessenta lições prontas, o motor de cena com transições e o validador. As pa
 | 08 | Armazenamento | 6 | Volumes, PV/PVC, StorageClass, CSI, provisionamento dinâmico, snapshots | 6 de 6 |
 | 09 | Configuração e Secrets | 5 | ConfigMap, Secret, env/volumes, encryption at rest, KMS | 5 de 5 |
 | 10 | Scheduling e recursos | 7 | requests/limits, affinity, taints/tolerations, topology spread, priority, eviction, DRA | 7 de 7 |
-| 11 | Segurança | 8 | AuthN, RBAC, ServiceAccounts, admission, PSS, securityContext, NetworkPolicy, supply chain | — |
+| 11 | Segurança | 7 | AuthN, RBAC, ServiceAccounts, admission, PSS, securityContext, supply chain (NetworkPolicy na parte 07) | 7 de 7 |
 | 12 | Extensibilidade | 5 | CRDs, controllers, admission webhooks, aggregation, Operator pattern | — |
 | 13 | Confiabilidade e upgrades | 7 | self-healing, PDB, rolling updates, multi-zone, version skew, backup de etcd, observabilidade | — |
 | 14 | Sistemas inteiros | 4 | "A vida de um apply", "A vida de uma requisição", "O que quebra", scorecard | — |
@@ -56,10 +56,11 @@ Concluído. Rede e volume não pediram primitivo novo; o único código novo foi
 - [x] Parte 08: Armazenamento (6 lições).
 - [x] Parte 09: Configuração e Secrets (5 lições).
 - [x] Parte 10: Scheduling e recursos (7 lições).
+- [x] Parte 11: Segurança (7 lições).
 - [x] Índice navegável entre lições.
 - [ ] Busca `⌘K` sobre títulos de lição e passos.
 
-Critério: 60 lições publicadas, todas com fonte e `alt`, e nenhuma afirmação sem link.
+Critério: 67 lições publicadas, todas com fonte e `alt`, e nenhuma afirmação sem link.
 
 ### M3 — Produto
 
