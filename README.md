@@ -37,7 +37,7 @@ O validador checa o schema da lição: ids únicos, capítulos válidos, entidad
 
 ## Escopo
 
-Protótipo de formato, não produto final. Sessenta lições prontas, em onze partes:
+Protótipo de formato, não produto final. Sessenta e sete lições prontas, em doze partes:
 
 **Parte 01, O problema**
 
@@ -125,6 +125,16 @@ Protótipo de formato, não produto final. Sessenta lições prontas, em onze pa
 - **Pressão de nó e despejo**: 7 passos, condições, ordem por QoS, evento Evicted, reserva de sistema.
 - **DRA**: 7 passos, o limite do request inteiro, ResourceClaim, driver, compartilhamento e claim não alocado.
 - **O Pod que não agenda**: 7 passos, Pending, três famílias de causa, leitura do evento e o que não é scheduler.
+
+**Parte 11, Segurança**
+
+- **Autenticação**: 7 passos, a porta de entrada, certificado, token e OIDC, anônimo e o que sobra depois.
+- **RBAC**: 8 passos, regra com três eixos, binding, escopo, 403, menor privilégio e cluster-admin no app.
+- **ServiceAccount**: 7 passos, identidade do Pod, conta default, token projetado, chamada à API e automount desligado.
+- **Admissão**: 7 passos, a ordem da cadeia, mutar contra validar, plugins nativos, webhook fora do ar.
+- **Pod Security**: 7 passos, os três níveis, baseline, restricted, enforce/audit/warn e migração gradual.
+- **securityContext**: 7 passos, usuário, filesystem somente leitura, capabilities, privileged e seccomp.
+- **A imagem que você roda**: 7 passos, tag mutável, digest, assinatura na admissão, scan e ImagePullBackOff.
 
 **Arquétipos de cena**
 

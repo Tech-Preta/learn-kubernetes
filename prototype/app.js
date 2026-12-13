@@ -139,7 +139,22 @@
     evictions: { label: "Despejos" },
     devices: { label: "Dispositivos" },
     pending: { label: "Pendentes" },
-    events: { label: "Eventos" }
+    events: { label: "Eventos" },
+    identities: { label: "Identidades" },
+    denied: { label: "Negados" },
+    roles: { label: "Roles" },
+    bindings: { label: "Bindings" },
+    verbs: { label: "Verbos" },
+    accounts: { label: "Contas" },
+    tokens: { label: "Tokens" },
+    webhooks: { label: "Webhooks" },
+    plugins: { label: "Plugins" },
+    levels: { label: "Níveis" },
+    violations: { label: "Violações" },
+    caps: { label: "Capabilities" },
+    uids: { label: "UIDs" },
+    digests: { label: "Digests" },
+    signatures: { label: "Assinaturas" }
   };
 
   const ANCHOR = { node: 46, pod: 34, db: 50, ring: 10, user: 38 };
