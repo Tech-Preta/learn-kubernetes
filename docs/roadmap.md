@@ -2,11 +2,11 @@
 
 ## Estado atual
 
-Três lições prontas, o motor de cena com transições e o validador. Nenhuma parte está concluída: a parte 05 tem 1 de 6 lições.
+Sete lições prontas, o motor de cena com transições e o validador. A parte 01 está concluída; as partes 05, 07 e 08 têm 1 de 6 ou 7.
 
 | # | Parte | Lições | Docs de origem | Estado |
 |---|---|---|---|---|
-| 01 | O problema | 4 | Overview, Components | — |
+| 01 | O problema | 4 | Overview, Components | 4 de 4 |
 | 02 | Control plane | 6 | Cluster Architecture, etcd, kube-scheduler, kube-controller-manager | — |
 | 03 | O nó | 5 | Nodes, kubelet, CRI, kube-proxy, node lifecycle | — |
 | 04 | Modelo de objetos | 6 | Objects, API, labels/selectors, namespaces, owners, server-side apply | — |
@@ -47,11 +47,11 @@ Concluído. Rede e volume não pediram primitivo novo; o único código novo foi
 
 ### M2 — Primeiras quatro partes
 
-- [ ] Parte 01: O problema (4 lições).
+- [x] Parte 01: O problema (4 lições).
 - [ ] Parte 02: Control plane (6 lições).
 - [ ] Parte 03: O nó (5 lições).
 - [ ] Parte 05: Pods completo (6 lições).
-- [ ] Índice navegável entre lições.
+- [x] Índice navegável entre lições.
 - [ ] Busca `⌘K` sobre títulos de lição e passos.
 
 Critério: 22 lições publicadas, todas com fonte e `alt`, e nenhuma afirmação sem link.
