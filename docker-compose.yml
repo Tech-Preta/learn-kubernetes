@@ -1,7 +1,7 @@
 services:
   learn-kubernetes:
     build: .
-    image: nataliagranato/learn-kubernetes:e0611
+    image: nataliagranato/learn-kubernetes:c2c6c
     ports:
       - "${HOST_PORT:-8080}:80"
     restart: unless-stopped
