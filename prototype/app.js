@@ -438,6 +438,7 @@
   }
 
   function go(i) {
+    stopSpeech();
     state.i = Math.max(0, Math.min(data.steps.length - 1, i));
     history.replaceState(null, "", stepUrl(state.i));
     render();
@@ -466,6 +467,65 @@
     b.setAttribute("aria-pressed", String(p));
   }
 
+  const speech = "speechSynthesis" in window ? window.speechSynthesis : null;
+  let speaking = false;
+
+  function stopSpeech() {
+    if (!speech || !speaking) return;
+    speech.cancel();
+    speaking = false;
+    updateListenBtn();
+  }
+
+  function updateListenBtn() {
+    const b = $("#listen");
+    b.hidden = !speech;
+    b.textContent = speaking ? t.ui.stop : t.ui.listen;
+    b.setAttribute("aria-pressed", String(speaking));
+  }
+
+  // ponytail: voz do passo = título + corpo + mudanças + métricas + alt, sem fila e sem controle de velocidade.
+  function stepSpeech() {
+    const s = data.steps[state.i];
+    const plain = (x) => new DOMParser().parseFromString(x, "text/html").body.textContent || "";
+    return [
+      fill(t.ui.announceStep, { n: state.i + 1, total: data.steps.length, title: s.title }),
+      ...s.body.map(plain),
+      `${t.ui.whatChanged}: ${s.changes.map((c) => plain(c).replace(/^[+!]\s*/, "")).join(", ")}`,
+      data.metrics.map((k) => `${t.metrics[k] || k}: ${s.metrics[k]}`).join(", "),
+      s.scene.alt
+    ]
+      .join(". ")
+      .replace(/\s+/g, " ")
+      .replace(/\.\.+/g, ".");
+  }
+
+  function toggleSpeech() {
+    if (!speech) return;
+    if (speaking) {
+      stopSpeech();
+      return;
+    }
+    const u = new SpeechSynthesisUtterance(stepSpeech());
+    u.lang = lang === "pt-BR" ? "pt-BR" : "en-US";
+    const voices = speech.getVoices();
+    const match =
+      voices.find((v) => v.lang.replace("_", "-").toLowerCase().startsWith(lang.toLowerCase())) ||
+      voices.find((v) => v.lang.replace("_", "-").toLowerCase().startsWith(lang.slice(0, 2)));
+    try {
+      if (match) u.voice = match; // voz inválida em algum motor: cai na voz padrão
+    } catch (e) {}
+    u.onend = u.onerror = () => {
+      speaking = false;
+      updateListenBtn();
+    };
+    speaking = true;
+    updateListenBtn();
+    speech.speak(u);
+  }
+
+  $("#listen").addEventListener("click", toggleSpeech);
+
   const THEME_KEY = "k8s-pod:theme";
 
   function setTheme(mode) {
@@ -486,6 +546,7 @@
     $("#palette-input").setAttribute("aria-label", t.ui.searchAria);
     for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
     setPause(state.paused);
+    updateListenBtn();
   }
 
   function lessonHref(key) {
@@ -507,6 +568,7 @@
 
   function setLang(next) {
     if (!DICT[next] || next === lang) return;
+    stopSpeech();
     lang = next;
     t = DICT[next];
     localStorage.setItem(LANG_KEY, next);
@@ -577,6 +639,7 @@
   }
 
   function openPalette() {
+    stopSpeech();
     opener = document.activeElement;
     hits = [];
     active = 0;
@@ -653,6 +716,7 @@
   window.addEventListener("hashchange", () => {
     const i = readHash();
     if (i !== state.i) {
+      stopSpeech();
       state.i = i;
       render();
       announce();
@@ -689,6 +753,7 @@
   setTheme(savedTheme || (prefersDark ? "dark" : "light"));
 
   drawGrid();
+  if (speech) speech.getVoices(); // acorda a lista de vozes do sistema
   applyStatic();
   buildNav();
   buildIndex();
