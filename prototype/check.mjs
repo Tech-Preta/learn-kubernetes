@@ -139,6 +139,12 @@ if (i18n) {
   for (const [locale, dict] of Object.entries(i18n)) {
     for (const key of used) assert.ok(dict.ui[key], `i18n ${locale}: index.html key ${key} exists`);
   }
+  const engine = fs.readFileSync(new URL("./app.js", import.meta.url), "utf8");
+  const engineKeys = [...new Set([...engine.matchAll(/\bt\.ui\.(\w+)/g)].map((m) => m[1]))];
+  assert.ok(engineKeys.length > 10, "app.js: usa o dicionário para a interface");
+  for (const [locale, dict] of Object.entries(i18n)) {
+    for (const key of engineKeys) assert.ok(dict.ui[key], `i18n ${locale}: app.js key ${key} exists`);
+  }
 
   let translated = 0;
   for (const [locale, lessons] of Object.entries(sandbox.window.LESSON_TEXT || {})) {

@@ -36,8 +36,11 @@ Passo 4 de 7: O evento tem prazo
 
 A cena é `role="img"` com `<title>` e `<desc>` atualizados a cada passo, e a descrição também aparece em texto no `<details>`, para quem prefere ler em vez de ouvir.
 
+## Leitura em voz alta
+
+O botão **Ouvir** ao lado do capítulo lê o passo com a voz do navegador (`speechSynthesis`, sem dependência): posição, título, corpo, o que mudou, métricas e a descrição da cena. Trocar de passo ou de idioma para a fala, o botão vira **Parar** enquanto fala, com `aria-pressed`, e some se o navegador não tiver síntese de voz.
+
 ## O que fica aberto
 
 - Passe com NVDA ou VoiceOver em máquina real, com gravação do percurso.
-- Leitura em voz alta por passo (item separado do roadmap).
 - Auditar a tradução em inglês com o mesmo roteiro depois que as 83 lições estiverem traduzidas.

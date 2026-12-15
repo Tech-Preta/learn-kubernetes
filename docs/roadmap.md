@@ -69,7 +69,7 @@ Critério: 83 lições publicadas, todas com fonte e `alt`, e nenhuma afirmaçã
 
 - [x] Mecanismo de tradução pt-BR/en: texto separado da cena, seletor persistido, `<html lang>` e fallback visível.
 - [ ] Traduzir as 83 lições para inglês (30 de 612 passos prontos, parte 14).
-- [ ] Leitura em voz alta por passo.
+- [x] Leitura em voz alta por passo: voz do navegador, sem dependência.
 - [x] Auditoria de acessibilidade (teclado, contraste, leitor de tela) — ver [`docs/accessibility.md`](accessibility.md).
 - [ ] Publicação contínua com preview por PR.
 
