@@ -487,7 +487,7 @@
   // ponytail: voz do passo = título + corpo + mudanças + métricas + alt, sem fila e sem controle de velocidade.
   function stepSpeech() {
     const s = data.steps[state.i];
-    const plain = (x) => x.replace(/<[^>]+>/g, "");
+    const plain = (x) => new DOMParser().parseFromString(x, "text/html").body.textContent || "";
     return [
       fill(t.ui.announceStep, { n: state.i + 1, total: data.steps.length, title: s.title }),
       ...s.body.map(plain),
