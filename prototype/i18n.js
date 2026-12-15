@@ -2,6 +2,8 @@ window.I18N = {
   "pt-BR": {
     "ui": {
       "lessonsNav": "Lições",
+      "menu": "Lições",
+      "menuCloseAria": "Fechar o menu de lições",
       "home": "Início",
       "homeAria": "Voltar ao primeiro passo",
       "themeAria": "Alternar tema",
@@ -188,6 +190,8 @@ window.I18N = {
   "en": {
     "ui": {
       "lessonsNav": "Lessons",
+      "menu": "Lessons",
+      "menuCloseAria": "Close the lessons menu",
       "home": "Start",
       "homeAria": "Back to the first step",
       "themeAria": "Toggle theme",

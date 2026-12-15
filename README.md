@@ -19,7 +19,7 @@ Ou sirva a pasta, se preferir:
 python3 -m http.server 8765 --directory prototype
 ```
 
-Controles: `←`/`→` navega, `Espaço` pausa o tráfego, `R` repete a cena, `#step-7` abre um passo direto, `⌘K`/`Ctrl+K` busca lição e passo. O botão **Ouvir** lê o passo em voz alta com a voz do navegador (escondido se o navegador não tiver síntese de voz).
+Controles: `←`/`→` navega, `Espaço` pausa o tráfego, `R` repete a cena, `#step-7` abre um passo direto, `⌘K`/`Ctrl+K` busca lição e passo. O botão **Lições** no topo abre o menu lateral com as 83 lições (`Esc` fecha). O botão **Ouvir** lê o passo em voz alta com a voz do navegador (escondido se o navegador não tiver síntese de voz).
 
 Idioma: `?lang=en` ou o seletor PT/EN no topo. A escolha persiste e não recarrega a página; o hash continua valendo.
 
