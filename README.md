@@ -32,7 +32,7 @@ docker compose up -d --build          # http://localhost:8080
 HOST_PORT=9080 docker compose up -d   # outra porta
 ```
 
-Imagem: `nataliagranato/learn-kubernetes`. O CI publica `latest` na `main` e a tag com os 5 primeiros caracteres do commit (além de SemVer em tags `v*`), depois abre um PR automático atualizando a tag em `docker-compose.yml`. Secrets necessários no repositório: `DOCKERHUB_USERNAME` e `DOCKERHUB_TOKEN`; `AUTO_PR_TOKEN` é opcional para aprovação automática do PR.
+Imagem: `nataliagranato/learn-kubernetes`. O CI publica `latest` na `main` e a tag com os 5 primeiros caracteres do commit (além de SemVer em tags `v*`), depois atualiza a tag em `docker-compose.yml` com um commit direto na `main`. Secrets necessários no repositório: `DOCKERHUB_USERNAME` e `DOCKERHUB_TOKEN`; `AUTO_PR_TOKEN` é opcional para que o push dispare os workflows seguintes.
 
 ## Validar o conteúdo
 
