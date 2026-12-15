@@ -1,12 +1,39 @@
 services:
   learn-kubernetes:
-    build: .
     image: nataliagranato/learn-kubernetes:c2c6c
-    ports:
-      - "${HOST_PORT:-8080}:80"
     restart: unless-stopped
+    init: true
+    stop_grace_period: 15s
+    ports:
+      - "28081:80"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64M,noexec,nosuid
+      - /var/cache/nginx
+      - /run
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETUID
+      - SETGID
+      - DAC_OVERRIDE
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "0.50"
+          memory: 256M
+        reservations:
+          memory: 64M
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:80/"]
       interval: 30s
       timeout: 5s
       retries: 3
