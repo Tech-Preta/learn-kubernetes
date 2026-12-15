@@ -43,8 +43,21 @@
   .btn:hover{transform:translate(-1px,-1px);box-shadow:2px 3px 0 var(--line2)}
   .btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:1px 2px 0 var(--line2)}
   .btn[aria-current="page"]{border-color:var(--accent-ink);color:var(--accent-ink);box-shadow:1px 2px 0 var(--accent-ink)}
-  .lessons{display:flex;gap:6px;flex-wrap:wrap;flex-basis:100%;order:3}
-  .btn:focus-visible,.dot:focus-visible,summary:focus-visible,.sources a:focus-visible{
+  .burger{display:inline-block;width:14px;height:2px;background:currentColor;position:relative;margin-right:2px}
+  .burger::before,.burger::after{content:"";position:absolute;left:0;width:14px;height:2px;background:currentColor}
+  .burger::before{top:-5px}.burger::after{top:5px}
+  .menu-btn{display:inline-flex;align-items:center;gap:8px}
+  .drawer{position:fixed;inset:0;z-index:45;background:rgba(20,17,14,.45);display:flex;overscroll-behavior:contain}
+  .drawer[hidden]{display:none}
+  .drawer-panel{
+    width:min(360px,88vw);height:100%;overflow:hidden;background:var(--card);border-right:1px solid var(--line2);
+    box-shadow:0 24px 60px -30px rgba(0,0,0,.6);padding:16px;display:flex;flex-direction:column;
+  }
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .drawer-title{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+  .lessons{display:flex;flex-direction:column;gap:6px;overflow-y:auto;padding-right:4px;flex:1}
+  .lessons a{display:block;text-align:left;text-decoration:none;line-height:1.35}
+  .btn:focus-visible,.dot:focus-visible,summary:focus-visible,.sources a:focus-visible,.lessons a:focus-visible{
     outline:2px solid var(--accent-ink);outline-offset:3px;
   }
   .skip{
@@ -191,7 +204,7 @@
       <span>learn-kubernetes <small>· Kubernetes v1.37</small></span>
     </div>
     <span class="spacer"></span>
-    <nav class="lessons" id="lessons" aria-label="Lições"></nav>
+    <button class="btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="drawer"><span class="burger" aria-hidden="true"></span><span data-i18n="menu">Lições</span></button>
     <button class="btn" id="search-btn" type="button" data-i18n="search" aria-expanded="false" aria-keyshortcuts="Control+K Meta+K">Buscar</button>
     <a class="btn" id="home" href="#step-1" data-i18n="home" data-i18n-aria="homeAria" aria-label="Voltar ao primeiro passo">Início</a>
     <div class="lang" role="group" id="lang" data-i18n-aria="langAria" aria-label="Idioma">
@@ -258,6 +271,15 @@
       <div class="sources" id="sources"></div>
     </section>
   </main>
+</div>
+<div class="drawer" id="drawer" hidden>
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <h2 class="drawer-title" id="drawer-title" data-i18n="lessonsNav">Lições</h2>
+      <button class="btn" id="menu-close" type="button" data-i18n-aria="menuCloseAria" aria-label="Fechar o menu de lições">×</button>
+    </div>
+    <nav class="lessons" id="lessons" aria-label="Lições"></nav>
+  </aside>
 </div>
 <div class="palette" id="palette" hidden>
   <div class="palette-box" role="dialog" aria-modal="true" aria-labelledby="palette-label">

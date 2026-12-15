@@ -638,7 +638,30 @@
     status.textContent = fill(t.ui.searchCount, { n: hits.length });
   }
 
+  let menuOpener = null;
+
+  function openMenu() {
+    if (!$("#palette").hidden) closePalette();
+    stopSpeech();
+    menuOpener = document.activeElement;
+    $("#drawer").hidden = false;
+    $(".app").inert = true;
+    $("#menu-btn").setAttribute("aria-expanded", "true");
+    const current = $("#lessons").querySelector('[aria-current="page"]') || $("#menu-close");
+    current.focus();
+  }
+
+  function closeMenu() {
+    if ($("#drawer").hidden) return;
+    $("#drawer").hidden = true;
+    $(".app").inert = false;
+    $("#menu-btn").setAttribute("aria-expanded", "false");
+    if (menuOpener && menuOpener.focus) menuOpener.focus();
+    else $("#menu-btn").focus();
+  }
+
   function openPalette() {
+    if (!$("#drawer").hidden) closeMenu();
     stopSpeech();
     opener = document.activeElement;
     hits = [];
@@ -679,6 +702,17 @@
   });
   $("#theme").addEventListener("click", () => {
     setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
+  });
+  $("#menu-btn").addEventListener("click", () => ($("#drawer").hidden ? openMenu() : closeMenu()));
+  $("#menu-close").addEventListener("click", closeMenu);
+  $("#drawer").addEventListener("click", (e) => {
+    if (e.target.id === "drawer") closeMenu();
+  });
+  $("#drawer").addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeMenu();
+    }
   });
   $("#search-btn").addEventListener("click", openPalette);
   $("#palette").addEventListener("click", (e) => {
@@ -730,7 +764,7 @@
       else closePalette();
       return;
     }
-    if (!$("#palette").hidden) return;
+    if (!$("#palette").hidden || !$("#drawer").hidden) return;
     // Atalho global nunca rouba a tecla de um controle focado.
     if (e.target.closest && e.target.closest("input, textarea, select, button, a, summary, [contenteditable]")) return;
     if (e.key === "ArrowRight") {

@@ -22,7 +22,7 @@ Resultado atual: **zero violações** nas três larguras e nos dois temas.
 | Borda dos pontos de navegação em `--line2`: **1,7:1** | `--muted`: **4,9:1** |
 | Pontos de passo com 9 px e botões com ~31 px | 24 px de alvo, 44 px em ponteiro grosso ou até 600 px |
 | Atalhos globais roubavam `Espaço` e setas de um controle focado | atalho ignorado quando o foco está em `button`, `a`, `summary`, `input` ou editável |
-| 83 links de lição antes do conteúdo | link `Pular para o conteúdo`, visível no foco, levando ao `h1` |
+| 83 links de lição antes do conteúdo | movidos para o menu lateral **Lições** (diálogo modal com `inert` no fundo, foco no item atual, `Esc` devolve o foco ao botão); o link `Pular para o conteúdo` segue levando ao `h1` |
 | Busca aberta deixava o fundo navegável pelo `Tab` | `inert` no conteúdo, resultado anunciado por `role="status"`, foco devolvido ao botão Buscar |
 | Coluna com mínimo de 320 px estourava em 320 px | `minmax(0, 420px)`; sem rolagem horizontal nas três larguras |
 
