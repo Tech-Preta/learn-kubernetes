@@ -25,6 +25,15 @@ Idioma: `?lang=en` ou o seletor PT/EN no topo. A escolha persiste e não recarre
 
 Acessibilidade: `Tab` percorre tudo, o primeiro foco é o link de pular conteúdo, cada passo é anunciado por uma região viva curta e a cena tem `title`/`desc`. Contraste, alvos de toque e o que ficou aberto estão em [docs/accessibility.md](docs/accessibility.md).
 
+## Docker
+
+```bash
+docker compose up -d --build          # http://localhost:8080
+HOST_PORT=9080 docker compose up -d   # outra porta
+```
+
+Imagem: `nataliagranato/learn-kubernetes`. O CI publica `latest` na `main` e a tag com os 5 primeiros caracteres do commit (além de SemVer em tags `v*`), depois abre um PR automático atualizando a tag em `docker-compose.yml`. Secrets necessários no repositório: `DOCKERHUB_USERNAME` e `DOCKERHUB_TOKEN`; `AUTO_PR_TOKEN` é opcional para aprovação automática do PR.
+
 ## Validar o conteúdo
 
 ```bash
