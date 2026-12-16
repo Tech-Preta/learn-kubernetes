@@ -1,6 +1,6 @@
 services:
   learn-kubernetes:
-    image: nataliagranato/learn-kubernetes:36d4e
+    image: nataliagranato/learn-kubernetes:30ae0
     restart: unless-stopped
     init: true
     stop_grace_period: 15s
