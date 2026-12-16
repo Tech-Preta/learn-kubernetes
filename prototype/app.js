@@ -332,13 +332,21 @@
     const last = state.i === data.steps.length - 1;
     const nk = lessonKeys[lessonKeys.indexOf(source.id) + 1];
     $("#next").disabled = last && !nk;
-    $("#next").textContent = last && nk ? `${t.ui.nextLesson}: ${localize(registry[nk], lang).title}` : t.ui.next;
+    const nextLabel = last && nk ? `${t.ui.nextLesson}: ${localize(registry[nk], lang).title}` : t.ui.next;
+    $("#next").textContent = nextLabel;
+    $("#next").title = last && nk ? nextLabel : "";
     $("#progress").style.width = `${((state.i + 1) / data.steps.length) * 100}%`;
     $("#dots").innerHTML = data.steps
       .map((s, j) => `<button class="dot ${j === state.i ? "is-on" : ""}" type="button" data-j="${j}" aria-label="${fill(t.ui.dotAria, { n: j + 1, title: s.title })}" aria-current="${j === state.i ? "step" : "false"}"></button>`)
       .join("");
     const onDot = $(".dot.is-on");
-    if (onDot) onDot.scrollIntoView({ block: "nearest", inline: "center" });
+    // rola só a faixa de bolinhas: scrollIntoView também arrasta a página no load
+    if (onDot) {
+      const strip = $("#dots");
+      const r = onDot.getBoundingClientRect();
+      const b = strip.getBoundingClientRect();
+      strip.scrollLeft += r.left - b.left - (b.width - r.width) / 2;
+    }
     document.title = `${step.title} · ${data.title}`;
     $("#legend").innerHTML = data.legend
       .map((l) => `<span><i style="background:${l.color}"></i>${esc(l.label)}</span>`)
