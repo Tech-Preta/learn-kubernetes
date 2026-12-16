@@ -3,11 +3,29 @@
 
   const registry = window.LESSONS || (window.LESSON ? { [window.LESSON.id]: window.LESSON } : {});
   const lessonKeys = Object.keys(registry);
+  // Trilhas do curso: a mesma divisão em 14 partes de docs/roadmap.md.
+  const PARTS = [
+    ["01", "O problema", "one-server ten-servers desired-state what-it-does-not-do"],
+    ["02", "Control plane", "api-server etcd kube-scheduler kube-controller-manager cloud-controller-manager control-plane-cai"],
+    ["03", "O nó", "nodes kubelet container-runtime kube-proxy node-lifecycle"],
+    ["04", "Modelo de objetos", "objects api-versioning labels namespaces owners apply"],
+    ["05", "Pods", "life-of-a-pod pod-anatomy init-sidecar probes qos disruptions"],
+    ["06", "Cargas de trabalho", "deployment replicaset statefulset daemonset jobs hpa"],
+    ["07", "Rede", "request-path pod-network service-vip endpoint-slices proxy-rules cluster-dns ingress network-policy"],
+    ["08", "Armazenamento", "where-data-lives volumes pv-pvc storage-class csi dynamic-provisioning snapshots"],
+    ["09", "Configuração e Secrets", "configmap secret config-consumo encryption-at-rest kms"],
+    ["10", "Scheduling e recursos", "node-affinity taints topology-spread priority node-pressure dra pending"],
+    ["11", "Segurança", "authentication rbac serviceaccounts admission pod-security security-context supply-chain"],
+    ["12", "Extensibilidade", "crds controllers webhooks aggregation operators"],
+    ["13", "Confiabilidade e upgrades", "self-healing rollout version-skew etcd-backup observability disaster-recovery maintenance"],
+    ["14", "Sistemas inteiros", "apply-lifecycle failure-modes debug-order scorecard"]
+  ];
   const params = new URLSearchParams(location.search);
   const requested = params.get("lesson");
   const source = registry[requested] || registry[lessonKeys[0]];
 
   const LANG_KEY = "k8s-pod:lang";
+  const PAUSE_KEY = "k8s-pod:paused";
   const DICT = window.I18N || { "pt-BR": { ui: {}, chapters: {}, metrics: {} } };
   const TEXTS = window.LESSON_TEXT || {};
   let lang = params.get("lang") || localStorage.getItem(LANG_KEY) || "pt-BR";
@@ -66,7 +84,7 @@
   const SIN = 0.5;
   const CX = 450;
   const CY = 300;
-  const state = { i: 0, t: 0, paused: false };
+  const state = { i: 0, t: 0, paused: localStorage.getItem(PAUSE_KEY) === "1" };
   const flows = [];
   let last = performance.now();
 
@@ -465,8 +483,9 @@
     return m ? Math.max(0, Math.min(data.steps.length - 1, parseInt(m[1], 10) - 1)) : 0;
   }
 
-  function setPause(p) {
+  function setPause(p, persist = true) {
     state.paused = p;
+    if (persist) localStorage.setItem(PAUSE_KEY, p ? "1" : "0");
     const b = $("#pause");
     b.textContent = p ? t.ui.resume : t.ui.pause;
     b.setAttribute("aria-pressed", String(p));
@@ -550,7 +569,7 @@
     $("#palette-input").setAttribute("placeholder", t.ui.searchPlaceholder);
     $("#palette-input").setAttribute("aria-label", t.ui.searchAria);
     for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
-    setPause(state.paused);
+    setPause(state.paused, false);
     updateListenBtn();
   }
 
@@ -558,17 +577,35 @@
     return `?lesson=${key}${lang !== "pt-BR" ? `&lang=${lang}` : ""}`;
   }
 
+  function navLink(key) {
+    const a = document.createElement("a");
+    a.className = "btn";
+    a.href = lessonHref(key);
+    a.textContent = localize(registry[key], lang).title;
+    if (key === source.id) a.setAttribute("aria-current", "page");
+    return a;
+  }
+
   function buildNav() {
     const nav = $("#lessons");
     nav.textContent = "";
-    for (const key of lessonKeys) {
-      const a = document.createElement("a");
-      a.className = "btn";
-      a.href = lessonHref(key);
-      a.textContent = localize(registry[key], lang).title;
-      if (key === source.id) a.setAttribute("aria-current", "page");
-      nav.append(a);
-    }
+    const seen = new Set();
+    const addGroup = (title, keys) => {
+      if (!keys.length) return;
+      const group = document.createElement("section");
+      group.className = "lessons-group";
+      const head = document.createElement("h3");
+      head.className = "lessons-part";
+      head.textContent = title;
+      group.append(head);
+      for (const key of keys) {
+        seen.add(key);
+        group.append(navLink(key));
+      }
+      nav.append(group);
+    };
+    for (const [n, title, ids] of PARTS) addGroup(`${n} · ${title}`, ids.split(" ").filter((k) => registry[k]));
+    addGroup(t.ui.lessonsOther, lessonKeys.filter((k) => !seen.has(k)));
   }
 
   function setLang(next) {
@@ -824,7 +861,7 @@
   buildNav();
   buildIndex();
   state.i = readHash();
-  setPause(matchMedia("(prefers-reduced-motion: reduce)").matches);
+  if (localStorage.getItem(PAUSE_KEY) === null) setPause(matchMedia("(prefers-reduced-motion: reduce)").matches, false);
   render();
   requestAnimationFrame(tick);
 })();
