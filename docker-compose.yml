@@ -1,6 +1,6 @@
 services:
   learn-kubernetes:
-    image: nataliagranato/learn-kubernetes:d4ee4
+    image: nataliagranato/learn-kubernetes:edb66
     restart: unless-stopped
     init: true
     stop_grace_period: 15s
