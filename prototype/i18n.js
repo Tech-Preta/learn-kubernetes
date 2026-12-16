@@ -18,6 +18,7 @@ window.I18N = {
       "listenAria": "Ouvir o passo atual em voz alta",
       "prev": "← Anterior",
       "next": "Próximo →",
+      "nextLesson": "Próxima lição",
       "stepsNav": "Navegação entre passos",
       "note": "Conteúdo baseado na documentação oficial do Kubernetes v1.37.4. Protótipo de formato.",
       "pause": "Pausar",
@@ -50,7 +51,7 @@ window.I18N = {
       "insight": "Insight",
       "solution": "Solução",
       "tradeoff": "Trade-off",
-      "recap": "Recap"
+      "recap": "Resumo"
     },
     "metrics": {
       "podsReady": "Pods prontos",
@@ -206,6 +207,7 @@ window.I18N = {
       "listenAria": "Read the current step aloud",
       "prev": "← Previous",
       "next": "Next →",
+      "nextLesson": "Next lesson",
       "stepsNav": "Step navigation",
       "note": "Content based on the official Kubernetes v1.37.4 documentation. Format prototype.",
       "pause": "Pause",

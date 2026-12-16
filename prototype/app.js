@@ -311,11 +311,16 @@
     $("#scene-title").textContent = fill(t.ui.sceneTitle, { title: data.title });
     $("#counter").textContent = `${String(state.i + 1).padStart(2, "0")} / ${String(data.steps.length).padStart(2, "0")}`;
     $("#prev").disabled = state.i === 0;
-    $("#next").disabled = state.i === data.steps.length - 1;
+    const last = state.i === data.steps.length - 1;
+    const nk = lessonKeys[lessonKeys.indexOf(source.id) + 1];
+    $("#next").disabled = last && !nk;
+    $("#next").textContent = last && nk ? `${t.ui.nextLesson}: ${localize(registry[nk], lang).title}` : t.ui.next;
     $("#progress").style.width = `${((state.i + 1) / data.steps.length) * 100}%`;
     $("#dots").innerHTML = data.steps
       .map((s, j) => `<button class="dot ${j === state.i ? "is-on" : ""}" type="button" data-j="${j}" aria-label="${fill(t.ui.dotAria, { n: j + 1, title: s.title })}" aria-current="${j === state.i ? "step" : "false"}"></button>`)
       .join("");
+    const onDot = $(".dot.is-on");
+    if (onDot) onDot.scrollIntoView({ block: "nearest", inline: "center" });
     document.title = `${step.title} · ${data.title}`;
     $("#legend").innerHTML = data.legend
       .map((l) => `<span><i style="background:${l.color}"></i>${esc(l.label)}</span>`)
@@ -608,7 +613,7 @@
 
   function search(q) {
     const n = norm(q.trim());
-    if (!n) return [];
+    if (!n) return index.slice(0, 24);
     const pre = [];
     const mid = [];
     for (const it of index) {
@@ -639,12 +644,28 @@
   }
 
   let menuOpener = null;
+  let lockedY = 0;
+
+  function lockScroll() {
+    lockedY = window.scrollY;
+    document.body.style.position = "fixed";
+    document.body.style.top = `-${lockedY}px`;
+    document.body.style.width = "100%";
+  }
+
+  function unlockScroll() {
+    document.body.style.position = "";
+    document.body.style.top = "";
+    document.body.style.width = "";
+    window.scrollTo(0, lockedY);
+  }
 
   function openMenu() {
     if (!$("#palette").hidden) closePalette();
     stopSpeech();
     menuOpener = document.activeElement;
     $("#drawer").hidden = false;
+    lockScroll();
     $(".app").inert = true;
     $("#menu-btn").setAttribute("aria-expanded", "true");
     const current = $("#lessons").querySelector('[aria-current="page"]') || $("#menu-close");
@@ -654,19 +675,21 @@
   function closeMenu() {
     if ($("#drawer").hidden) return;
     $("#drawer").hidden = true;
+    unlockScroll();
     $(".app").inert = false;
     $("#menu-btn").setAttribute("aria-expanded", "false");
-    if (menuOpener && menuOpener.focus) menuOpener.focus();
-    else $("#menu-btn").focus();
+    if (menuOpener && menuOpener.focus) menuOpener.focus({ preventScroll: true });
+    else $("#menu-btn").focus({ preventScroll: true });
   }
 
   function openPalette() {
     if (!$("#drawer").hidden) closeMenu();
     stopSpeech();
     opener = document.activeElement;
-    hits = [];
+    hits = search("");
     active = 0;
     $("#palette").hidden = false;
+    lockScroll();
     $(".app").inert = true;
     $("#search-btn").setAttribute("aria-expanded", "true");
     $("#palette-input").value = "";
@@ -677,10 +700,11 @@
 
   function closePalette() {
     $("#palette").hidden = true;
+    unlockScroll();
     $(".app").inert = false;
     $("#search-btn").setAttribute("aria-expanded", "false");
-    if (opener && opener !== document.body && opener.focus) opener.focus();
-    else $("#search-btn").focus();
+    if (opener && opener !== document.body && opener.focus) opener.focus({ preventScroll: true });
+    else $("#search-btn").focus({ preventScroll: true });
   }
 
   function openResult(it) {
@@ -690,7 +714,12 @@
   }
 
   $("#prev").addEventListener("click", () => go(state.i - 1));
-  $("#next").addEventListener("click", () => go(state.i + 1));
+  $("#next").addEventListener("click", () => {
+    const last = state.i === data.steps.length - 1;
+    const nk = lessonKeys[lessonKeys.indexOf(source.id) + 1];
+    if (last && nk) location.href = lessonHref(nk);
+    else go(state.i + 1);
+  });
   $("#dots").addEventListener("click", (e) => {
     const b = e.target.closest(".dot");
     if (b) go(Number(b.dataset.j));
@@ -728,7 +757,10 @@
     if (li) openResult(hits[Number(li.dataset.i)]);
   });
   $("#palette").addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
+    if (e.key === "Tab") {
+      e.preventDefault();
+      $("#palette-input").focus();
+    } else if (e.key === "Escape") {
       e.preventDefault();
       closePalette();
     } else if (e.key === "ArrowDown" || e.key === "ArrowUp") {
