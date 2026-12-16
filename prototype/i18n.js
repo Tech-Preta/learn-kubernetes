@@ -2,6 +2,7 @@ window.I18N = {
   "pt-BR": {
     "ui": {
       "lessonsNav": "Lições",
+      "lessonsOther": "Outras lições",
       "menu": "Lições",
       "menuCloseAria": "Fechar o menu de lições",
       "home": "Início",
@@ -191,6 +192,7 @@ window.I18N = {
   "en": {
     "ui": {
       "lessonsNav": "Lessons",
+      "lessonsOther": "Other lessons",
       "menu": "Lessons",
       "menuCloseAria": "Close the lessons menu",
       "home": "Start",
